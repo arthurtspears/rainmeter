@@ -4,6 +4,13 @@
 * [Localization project](https://hosted.weblate.org/projects/rainmeter/rainmeter/)
 * [Developer build instructions](https://github.com/rainmeter/rainmeter/blob/master/Docs/Building.md)
 
+### Performance fork
+
+This fork studies the cost of running existing Rainmeter skins on Windows.
+Start with [the current work and roadmap](Docs/Roadmap.md), [development](Docs/Development.md)
+or [agent guidance](AGENTS.md). The [native architecture](Docs/Architecture.md) explains
+why a scheduled update still matters when the displayed value stays the same.
+
 ### Acknowledgements
 
  Our thanks to the following organizations for providing their services at no cost:
