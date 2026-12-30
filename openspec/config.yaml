@@ -1,0 +1,21 @@
+schema: spec-driven
+
+context: |
+  This fork improves native Windows Rainmeter while keeping existing skins usable.
+  See Docs/Architecture.md for observed behavior and Docs/Roadmap.md for deferred ideas.
+  Preserve scheduled actions even when displayed data is unchanged. Separate observable
+  update semantics from rendering cost. Use deterministic fixtures before real skins.
+  ApplicationFactory is a design reference only. Keep fork planning out of upstream patches.
+  Use ASCII for authored planning documents. Keep measurements free of personal data.
+
+rules:
+  proposal:
+    - Identify the user-visible goal, current evidence, affected components and exclusions.
+  design:
+    - Link the native architecture baseline and explain compatibility risks and alternatives.
+    - For runtime work, name the behavior oracle and comparable before and after measurements.
+  specs:
+    - Specify observable outcomes, including failure or inconclusive evidence where relevant.
+  tasks:
+    - Start with characterization. Separate extraction, defect fixes and optimization.
+    - Record verification scope and limitations. Leave unexecuted work unchecked.
