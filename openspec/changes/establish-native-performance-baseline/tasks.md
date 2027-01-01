@@ -3,7 +3,7 @@
 ## 1. Qualify the original runtime
 
 - [x] 1.1 Build unmodified upstream revision `638f0309b20c44c1117e9646c9e60d75627cfcb4` in an isolated Windows x64 checkout. Verify the runtime dependency check and both native test binaries. Record actual versions, commands, test counts, source identity, executable and DLL hashes, and any generated changes in a sanitized build record.
-- [ ] 1.2 Document the disposable desktop setup and verify the candidate launch procedure with no loaded skins. Confirm instance and settings isolation, ordinary exit and no writes to an existing user profile.
+- [x] 1.2 Document the disposable desktop setup and verify the candidate launch procedure with no loaded skins. Confirm instance and settings isolation, ordinary exit and no writes to an existing user profile.
 
 ## 2. Characterize a scheduled update
 

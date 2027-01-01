@@ -9,19 +9,22 @@ to: Administrator
 
 # Update this checkpoint in place. Git history retains previous checkpoints.
 # State describes this record. Verify live Git, PR and CI before any transition.
-state: IN_PROGRESS
-phase: portable_qualification
-last_verified_gate: Hosted desktop and clean profile preflight PASS; exact control commit and run recorded below.
-next_owner: Specialist
-next_action: Inspect the full qualification run for this receipt. Verify exact source and workflow identities, native tests, profile observation and ordinary exit. Repair any harness failure and rerun affected checks before finalizing.
+state: READY_FOR_ADMINISTRATOR_REVIEW
+phase: candidate_publication
+last_verified_gate: Full hosted disposable desktop qualification PASS; all native tests and five acceptance clauses passed. Local self-review and planning checks recorded below.
+next_owner: Administrator
+next_action: Independently verify the live non-draft fork PR, exact candidate and synthetic merge checkout evidence in its body, final checks, qualification run and task 1.2 scope. Owner promotion approval and graduation remain separate.
 base_commit: "69ac5e7346b0df1e3eae805a0bcb1a62db60ab02"
 base_tree: "c3694e21ed265713b569bad58a52e700ca494c54"
 
 # Record tested inputs and immutable evidence. Resolve the receipt itself from Git.
 evidence:
-  native_commit: null
-  native_tree: null
-  binary_sha256: {}
+  native_commit: "638f0309b20c44c1117e9646c9e60d75627cfcb4"
+  native_tree: "63dfd7ea0af39a13e6444c96f50c832eabe5e1bb"
+  binary_sha256:
+    Rainmeter.exe: A2E25504DDE3B994E2147D98E5800F0383DA73A7BACF0315A00CCBE4652DA8BE
+    Rainmeter.dll: 72715D361341932F8C7409F60879D6837A100593B00A97B59C5970FE076CDEA2
+    Common_Test.dll: F6C3DA9E0F58A252C26B1CDA07FCFBF6912BBEB87E0B3F64CBE2EC26E4421205
   qualification_attempts:
     - controller: "5886eabdfaece87033b91c7c13f1130acc950161"
       tree: "af56df5b272336b2801a1dd49412c768120e30c8"
@@ -29,33 +32,46 @@ evidence:
       attempt: 1
       result: PASS
       scope: Interactive desktop and profile preflight only.
-  desktop_record: null
-  candidate_pr: null
+    - controller: "a568bad3bf5325e396b366acb8f0d838b19d6fa4"
+      tree: "2a82f2c085b01c18f7e811a8f7cf550a434bd30a"
+      run: https://github.com/arthurtspears/rainmeter/actions/runs/53194092478
+      job: https://github.com/arthurtspears/rainmeter/actions/runs/53194092478/job/164725951777
+      attempt: 1
+      result: PASS
+      scope: Exact native build, dependency scan, 200 tests, full portable startup, steady zero-skin observation, ordinary shutdown and protected scope.
+      inherited_build: https://github.com/arthurtspears/rainmeter/actions/runs/53194092552
+  desktop_record: Docs/DisposableDesktop.md
+  candidate_pr: Live non-draft fork PR for this branch; exact identity and final checks in PR body.
   final_identity_source: Live fork PR for this branch, its current head and exact checkout in each linked run.
-  self_review: null
+  self_review: Specialist self-review only; independent Administrator review and owner approval pending.
 
 # Use PASS, FAIL or NOT RUN with a reason or evidence link for every check.
 acceptance:
-  instance_isolation: {result: NOT RUN, evidence: null}
-  settings_isolation: {result: NOT RUN, evidence: null}
-  zero_loaded_skins: {result: NOT RUN, evidence: null}
-  ordinary_exit: {result: NOT RUN, evidence: null}
-  profile_protection: {result: NOT RUN, evidence: null}
+  instance_isolation: {result: PASS, evidence: "Unique process, same session, verified image and module hashes, hidden owned control and tray."}
+  settings_isolation: {result: PASS, evidence: "Actual startup path, INI, settings and skin path log entries matched private stage; English and build identity confirmed."}
+  zero_loaded_skins: {result: PASS, evidence: "Inactive stock config; 5049 ms, 40 steady samples; no meter or modal windows and successful null config query."}
+  ordinary_exit: {result: PASS, evidence: "Verified owned control WM_COPYDATA !Quit; delivery, exit code zero and no leftovers; no force."}
+  profile_protection: {result: PASS, evidence: "Four absent protected paths, zero matching file events/errors; two registry parents unsignaled, all keys/paths absent."}
 checks:
   desktop_preflight: {result: PASS, evidence: "https://github.com/arthurtspears/rainmeter/actions/runs/53193407950"}
-  native_build_dependencies_and_tests: {result: NOT RUN, evidence: null}
-  observer_controls: {result: NOT RUN, evidence: null}
-  cleanup: {result: NOT RUN, evidence: null}
-  scope_diff_links_and_yaml: {result: NOT RUN, evidence: null}
-  openspec_change_strict: {result: NOT RUN, evidence: null}
-  openspec_all_strict: {result: NOT RUN, evidence: null}
+  native_build_dependencies_and_tests: {result: PASS, evidence: "Exact 5.0.1.0 unofficial Release x64, 5 dependency scans, combined 200/200, Common 144/144 and Library 56/56 independently."}
+  observer_controls: {result: PASS, evidence: "Synthetic wrong owner, undelivered/null and non-null query, meter window, abnormal and forced exit; real scratch transient write control."}
+  cleanup: {result: PASS, evidence: "No process leftovers; disposable job complete; temporary workflow and both probe scripts removed; no temporary upload."}
+  scope_diff_links_and_yaml: {result: PASS, evidence: "Full fork-base scope audit, ASCII/LF new text, both YAML parse and cross-references, diff checks, 2/8 tasks."}
+  openspec_change_strict: {result: PASS, evidence: "OpenSpec CLI 1.14.1 strict active change validation."}
+  openspec_all_strict: {result: PASS, evidence: "OpenSpec CLI 1.14.1 strict all validation."}
 
 # Retain failed attempts, remaining risks and precise recovery instructions.
-risks: []
+risks:
+  - Protection covers named absent Rainmeter paths and keys, not system-wide process-attributed I/O or generic OS caches; no existing profile reused.
+  - Window polling is sampled; logs and null query corroborate zero activation. Stage inventory is content/name based; exact changed INI bytes were not captured.
+  - Hosted image can change; repeat full desktop gate and build per qualification.
 blockers: []
-outstanding_cleanup:
-  - Remove temporary native-baseline-1-2 workflow, desktop-probe.ps1 and portable-launch.ps1 before a final PR or blocked handback.
+outstanding_cleanup: []
 owner_decision: null
-review_findings: []
+review_findings:
+  - No native source, permanent CI, packaged skin, installer or shipped build script changes.
+  - Initial gate-only run and full positive run passed; no failed positive attempts. Inactive INI was discovered, never activated.
+  - Task 1.2 only newly checked; active baseline change remains ungraduated. Final push and PR checks must pass before Specialist returns.
 # Record final push and PR outcomes in the fork PR body after this commit.
 # Administrator review and owner approval are separate, subsequent gates.
