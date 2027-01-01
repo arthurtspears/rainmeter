@@ -16,8 +16,8 @@ The first proposed change is [establish-native-performance-baseline](../openspec
 Read its [design](../openspec/changes/establish-native-performance-baseline/design.md),
 [scenarios](../openspec/changes/establish-native-performance-baseline/specs/skin-workload-comparison/spec.md)
 and [task list](../openspec/changes/establish-native-performance-baseline/tasks.md).
-The next step after review is task 1.1, qualifying the untouched Windows x64
-build. No performance result exists yet.
+Task 1.1 qualification is recorded in the [original native build record](NativeBaseline.md).
+The task status is proposed for review; no performance result exists yet.
 
 At each handoff check Git and the current PR first. Reconcile the task list
 with actual evidence. Update these links on graduation. Record the last
