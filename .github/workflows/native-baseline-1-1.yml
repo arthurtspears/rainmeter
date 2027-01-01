@@ -100,8 +100,18 @@ jobs:
               if (-not $version) { throw "No effective $tool version." }
               Write-Host "$tool version=$version"
           }
-          if (-not (Test-Path -LiteralPath (Join-Path $env:VCInstallDir 'UnitTest/include/CppUnitTest.h') -PathType Leaf)) { throw 'Native C++ test headers missing.' }
-          Write-Host 'Native C++ test header present; build and execution will verify linkage and adapter.'
+          $solutionDir = (Get-Location).Path + '\'
+          $evaluated = & msbuild.exe Common/Common_Test.vcxproj /nologo /p:Configuration=Release /p:Platform=x64 /p:ExcludeTests=false "/p:SolutionDir=$solutionDir" /getProperty:PlatformToolset,VCInstallDir,VCToolsVersion,WindowsTargetPlatformVersion,ExcludeTests
+          Assert-Code $LASTEXITCODE 'Evaluate native test project'
+          $props = ($evaluated -join [Environment]::NewLine | ConvertFrom-Json).Properties
+          if ($props.PlatformToolset -ne 'v145' -or $props.ExcludeTests -ne 'false' -or -not $props.WindowsTargetPlatformVersion) { throw 'Incorrect evaluated native test build properties.' }
+          Write-Host "Evaluated PlatformToolset=$($props.PlatformToolset) ExcludeTests=$($props.ExcludeTests) MSVC=$($props.VCToolsVersion) SDK=$($props.WindowsTargetPlatformVersion)"
+          # The environment VCInstallDir does not prove C++ test header resolution.
+          # Require the actual native test project build and executed tests below.
+          if ($props.VCInstallDir) {
+              $headerPresent = Test-Path -LiteralPath (Join-Path $props.VCInstallDir 'UnitTest/include/CppUnitTest.h') -PathType Leaf
+              Write-Host "Evaluated VCInstallDir native header found=$headerPresent"
+          }
           $env:CI = 'true'
           $env:GITHUB_SHA = $nativeCommit
           $buildLog = Join-Path $env:RUNNER_TEMP 'native-build.log'
