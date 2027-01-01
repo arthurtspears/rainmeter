@@ -10,10 +10,10 @@ to: Administrator
 # Update this checkpoint in place. Git history retains previous checkpoints.
 # State describes this record. Verify live Git, PR and CI before any transition.
 state: IN_PROGRESS
-phase: desktop_preflight
-last_verified_gate: Dispatch and promoted base verified; OpenSpec 1.14.1 strict checks passed, 1 of 8 complete. No task 1.2 runtime evidence yet.
+phase: portable_qualification
+last_verified_gate: Hosted desktop and clean profile preflight PASS; exact control commit and run recorded below.
 next_owner: Specialist
-next_action: Inspect the temporary desktop qualification workflow push run for the receipt commit. If desktop and profile preflight pass, proceed to the pinned build and observer. Otherwise preserve the actual failure and resolve only an authorized disposable route.
+next_action: Inspect the full qualification run for this receipt. Verify exact source and workflow identities, native tests, profile observation and ordinary exit. Repair any harness failure and rerun affected checks before finalizing.
 base_commit: "69ac5e7346b0df1e3eae805a0bcb1a62db60ab02"
 base_tree: "c3694e21ed265713b569bad58a52e700ca494c54"
 
@@ -22,7 +22,13 @@ evidence:
   native_commit: null
   native_tree: null
   binary_sha256: {}
-  qualification_attempts: []
+  qualification_attempts:
+    - controller: "5886eabdfaece87033b91c7c13f1130acc950161"
+      tree: "af56df5b272336b2801a1dd49412c768120e30c8"
+      run: https://github.com/arthurtspears/rainmeter/actions/runs/53193407950
+      attempt: 1
+      result: PASS
+      scope: Interactive desktop and profile preflight only.
   desktop_record: null
   candidate_pr: null
   final_identity_source: Live fork PR for this branch, its current head and exact checkout in each linked run.
@@ -36,7 +42,7 @@ acceptance:
   ordinary_exit: {result: NOT RUN, evidence: null}
   profile_protection: {result: NOT RUN, evidence: null}
 checks:
-  desktop_preflight: {result: NOT RUN, evidence: null}
+  desktop_preflight: {result: PASS, evidence: "https://github.com/arthurtspears/rainmeter/actions/runs/53193407950"}
   native_build_dependencies_and_tests: {result: NOT RUN, evidence: null}
   observer_controls: {result: NOT RUN, evidence: null}
   cleanup: {result: NOT RUN, evidence: null}
@@ -48,7 +54,7 @@ checks:
 risks: []
 blockers: []
 outstanding_cleanup:
-  - Remove temporary native-baseline-1-2 workflow and desktop-probe.ps1 before a final PR or blocked handback.
+  - Remove temporary native-baseline-1-2 workflow, desktop-probe.ps1 and portable-launch.ps1 before a final PR or blocked handback.
 owner_decision: null
 review_findings: []
 # Record final push and PR outcomes in the fork PR body after this commit.
