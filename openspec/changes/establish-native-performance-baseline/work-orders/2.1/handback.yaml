@@ -1,0 +1,61 @@
+order_id: rainmeasure-s2-2-1
+work_order: openspec/changes/establish-native-performance-baseline/work-orders/2.1/work-order.yaml
+repository: arthurtspears/rainmeter
+branch: work/native-baseline-2-1/specialist
+change: establish-native-performance-baseline
+task: "2.1"
+from: Specialist
+to: Administrator
+
+# Update this checkpoint in place. Reconcile with the live branch, PR and CI before resuming.
+state: PENDING
+phase: awaiting_dispatch
+last_verified_gate: PR 3 promoted. Master passed 200 native tests. No task 2.1 runtime evidence yet.
+next_owner: Specialist
+next_action: On dispatch, verify the fork, issued order, branch history, planning, PRs and any existing runs.
+base_commit: "44fd9d2c49a9d5fda6709635c84ebc62cf380cc5"
+base_tree: "9d106d1959204fc332c79f168ff56210b4d85805"
+
+evidence:
+  native_commit: null
+  native_tree: null
+  binary_sha256: {}
+  fixture_revision: null
+  fixture_hashes: {}
+  deterministic_inputs: null
+  desktop_and_settings: null
+  qualification_attempts: []
+  reference_trace: null
+  visual_observations: null
+  source_review: null
+  reproduction_record: null
+  candidate_pr: null
+  final_identity_source: Live fork PR for this branch, exact current head and actual checkout in each linked run.
+  self_review: null
+
+# Use PASS, FAIL or NOT RUN with a reason or evidence link. All 2.1 checks await dispatch.
+acceptance:
+  original_runtime: {result: NOT RUN, evidence: null}
+  fixture_and_input: {result: NOT RUN, evidence: null}
+  event_trace: {result: NOT RUN, evidence: null}
+  visual_checkpoints: {result: NOT RUN, evidence: null}
+  lifecycle: {result: NOT RUN, evidence: null}
+  reproducibility: {result: NOT RUN, evidence: null}
+checks:
+  desktop_and_profile_preflight: {result: NOT RUN, evidence: null}
+  native_build_dependencies_and_tests: {result: NOT RUN, evidence: null}
+  observer_controls: {result: NOT RUN, evidence: null}
+  semantic_settings_diff_and_cleanup: {result: NOT RUN, evidence: null}
+  scope_diff_links_and_yaml: {result: NOT RUN, evidence: null}
+  openspec_change_strict: {result: NOT RUN, evidence: null}
+  openspec_all_strict: {result: NOT RUN, evidence: null}
+
+# Preserve failed attempts and unexpected native observations. State the next safe action.
+unexpected_observations: []
+risks: []
+blockers: []
+outstanding_cleanup: []
+owner_decision: null
+review_findings: []
+# Record final push and PR outcomes in the fork PR body after this commit.
+# Administrator review and owner approval are separate, subsequent gates.
