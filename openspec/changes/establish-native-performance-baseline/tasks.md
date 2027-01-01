@@ -16,3 +16,7 @@
 - [ ] 3.1 Add timed idle and active samples outside trace capture. Verify user plus kernel CPU units against known deltas, reject stalled workloads and zero-duration samples, and document the report fields and sampling command.
 - [ ] 3.2 Test comparison decisions with fixed report pairs. Cover missing identity, different settings, insufficient samples, lost callbacks, noise, inconsistent direction and resolvable changes in both directions. Document precedence and the signed result.
 - [ ] 3.3 Run two independent series on the same build. Verify matching behavior and counts, record each condition's variation and protocol, and confirm the control claims no improvement. Make the sanitized evidence and reproduction steps available for the first extraction.
+
+## Task records
+
+- 1.2 [Specialist work order](work-orders/1.2/work-order.yaml) and [handback](work-orders/1.2/handback.yaml).

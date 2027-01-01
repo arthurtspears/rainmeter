@@ -1,0 +1,54 @@
+order_id: rainmeasure-s1-1-2
+work_order: openspec/changes/establish-native-performance-baseline/work-orders/1.2/work-order.yaml
+repository: arthurtspears/rainmeter
+branch: work/native-baseline-1-2/specialist
+change: establish-native-performance-baseline
+task: "1.2"
+from: Specialist
+to: Administrator
+
+# Update this checkpoint in place. Git history retains previous checkpoints.
+# State describes this record. Verify live Git, PR and CI before any transition.
+state: PENDING
+phase: awaiting_dispatch
+last_verified_gate: Task 1.1 promoted and master CI passed. No task 1.2 runtime evidence yet.
+next_owner: Specialist
+next_action: On dispatch, verify the live branch, task list, PRs and runs before desktop preflight.
+base_commit: "69ac5e7346b0df1e3eae805a0bcb1a62db60ab02"
+base_tree: "c3694e21ed265713b569bad58a52e700ca494c54"
+
+# Record tested inputs and immutable evidence. Resolve the receipt itself from Git.
+evidence:
+  native_commit: null
+  native_tree: null
+  binary_sha256: {}
+  qualification_attempts: []
+  desktop_record: null
+  candidate_pr: null
+  final_identity_source: Live fork PR for this branch, its current head and exact checkout in each linked run.
+  self_review: null
+
+# Use PASS, FAIL or NOT RUN with a reason or evidence link for every check.
+acceptance:
+  instance_isolation: {result: NOT RUN, evidence: null}
+  settings_isolation: {result: NOT RUN, evidence: null}
+  zero_loaded_skins: {result: NOT RUN, evidence: null}
+  ordinary_exit: {result: NOT RUN, evidence: null}
+  profile_protection: {result: NOT RUN, evidence: null}
+checks:
+  desktop_preflight: {result: NOT RUN, evidence: null}
+  native_build_dependencies_and_tests: {result: NOT RUN, evidence: null}
+  observer_controls: {result: NOT RUN, evidence: null}
+  cleanup: {result: NOT RUN, evidence: null}
+  scope_diff_links_and_yaml: {result: NOT RUN, evidence: null}
+  openspec_change_strict: {result: NOT RUN, evidence: null}
+  openspec_all_strict: {result: NOT RUN, evidence: null}
+
+# Retain failed attempts, remaining risks and precise recovery instructions.
+risks: []
+blockers: []
+outstanding_cleanup: []
+owner_decision: null
+review_findings: []
+# Record final push and PR outcomes in the fork PR body after this commit.
+# Administrator review and owner approval are separate, subsequent gates.

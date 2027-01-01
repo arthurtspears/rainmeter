@@ -1,0 +1,237 @@
+id: rainmeasure-s1-1-2
+title: Qualify the disposable Windows desktop with zero loaded skins
+project: RainMeasure
+phase: S1
+repository: arthurtspears/rainmeter
+branch: work/native-baseline-1-2/specialist
+target: master
+change: establish-native-performance-baseline
+task: "1.2"
+task_record: openspec/changes/establish-native-performance-baseline/tasks.md
+handback: openspec/changes/establish-native-performance-baseline/work-orders/1.2/handback.yaml
+objective: >-
+  Document the disposable desktop setup and verify the candidate launch procedure with no loaded skins. Confirm
+  instance and settings isolation, ordinary exit and no writes to an existing user profile.
+
+handoff:
+  from: Administrator
+  to: Specialist
+  status_at_issue: READY_FOR_SPECIALIST
+  execution: >-
+    On dispatch, execute this order immediately. Own the Orchestrator and Worker roles through investigation,
+    implementation, qualification, repair, self-review and handback. Do not delegate, wait for a second signal,
+    or stop at acknowledgment, a plan, a submitted job or a passing build.
+  first_action: >-
+    Read AGENTS.md and the live handback. Confirm the fork, master, PR #2, assigned branch, open PRs, Actions
+    runs and current task progress. Recover existing work first. Report the first verified finding and continue.
+  independent_review_and_graduation: Administrator
+  promotion_approval: Repository owner
+  dependency:
+    task: "1.1"
+    status: PROMOTED
+    pr: https://github.com/arthurtspears/rainmeter/pull/2
+    master_run: https://github.com/arthurtspears/rainmeter/actions/runs/53190906330
+    qualification_run: https://github.com/arthurtspears/rainmeter/actions/runs/53184495232
+    evidence: Docs/NativeBaseline.md
+    planning_at_issue: "1 of 8 complete. Only 1.1 checked."
+  base:
+    commit: "69ac5e7346b0df1e3eae805a0bcb1a62db60ab02"
+    tree: "c3694e21ed265713b569bad58a52e700ca494c54"
+    drift: >-
+      Verify ancestry and inspect changes. Reconcile compatible advances on the owned branch and refresh affected
+      checks. Hold dependent work on material conflict. Do not repeat completed work.
+  native_source:
+    commit: "638f0309b20c44c1117e9646c9e60d75627cfcb4"
+    tree: "63dfd7ea0af39a13e6444c96f50c832eabe5e1bb"
+    policy: >-
+      Immutable for this task. Task 1.1 ran 144 Common and 56 Library tests. Its binaries were disposable.
+      Build from this exact source. Record fresh hashes. The inherited build uses different version metadata.
+
+authority:
+  source_control: >-
+    The Administrator prepared the branch. On owner dispatch, take exclusive write ownership there. Use a clean,
+    isolated checkout. Preserve unrelated work. Commit and push only the assigned branch. Open or update one
+    non-draft PR to the fork's master when qualified. Monitor it through completion and leave it open for review.
+    Never target upstream, rewrite history, delete remote branches, merge, graduate, sync, archive or start 2.1.
+  desktop_and_ci: >-
+    You may run the pinned, unmodified native build and launcher in a disposable Windows x64 desktop dedicated to
+    this test. Use a standard GitHub-hosted Windows runner on the fork if it demonstrates the required desktop and
+    profile isolation. Inspect .github/workflows/build.yml and all applicable triggers first. Inherited push and
+    PR effects are in scope, including the existing cache, packaging and uploads. Minimize pushes. Do not change
+    these workflows.
+  temporary_workflow: >-
+    If needed, use one temporary qualification workflow restricted to pushes on the exact assigned branch in this
+    fork. Use a finite timeout, the verified Windows image (1.1 used windows-2025-vs2026), immutable action pins,
+    contents: read, no persisted credentials, secrets, cache, uploads or self-hosted fallback. Isolate the
+    controller from a clean checkout of the native pin. Keep scratch and raw observations runner-local. Commit
+    removal of temporary workflow files before opening the final PR. Link the exact verifier revision and run. If
+    interrupted, record any pending cleanup. Do not weaken the desktop gate to obtain a green check.
+  exclusions: >-
+    No personal desktop or existing user session, private infrastructure, WorkerCI, account changes, elevation,
+    policy changes, secrets, repository settings, signing, releases, deployment or upstream activity. Do not
+    change production code, existing build scripts, packaged skins, installer or permanent CI. Do not execute any
+    skin, third-party plugin, downloaded layout or user command. No task 2.1 fixture, general driver framework,
+    fault-injection suite, profiling or performance claims.
+
+readiness:
+  loop: https://github.com/arthurtspears/Agent-Skills/blob/main/agent-branch-integration/references/delegated-engineering-loop.md
+  recovery: https://github.com/arthurtspears/Agent-Skills/blob/main/agent-branch-integration/references/durable-handoff.md
+  loop_revision_at_issue: "58e68d1ff3c886996f9cdb1028a647ca76d3483c"
+  review: >-
+    Inspect remotes, status, HEAD/tree, scoped instructions, overlap and current CI. Use Docs/Branching.md,
+    Docs/Development.md, Docs/Roadmap.md, Docs/Architecture.md, Docs/NativeBaseline.md, Docs/Building.md,
+    Docs/UnitTests.md, openspec/config.yaml, the active proposal, design, spec delta and tasks. Check relevant
+    history and engineering lessons. Use applicable current Agent-Skills guidance for delegated engineering,
+    readiness, evidence, recovery and any PowerShell work.
+  planning: >-
+    From the verified planning root use Node >=20.19.0 and the exact CLI below. Follow Docs/Development.md
+    for integrity, TLS and retrieval limits. Verify version, context --json, list --json, list --specs and
+    instructions apply --change establish-native-performance-baseline --json. Never initialize a new root.
+  cli: npm exec --yes --package=@fission-ai/openspec@1.14.1 -- openspec
+  architect_check: >-
+    Use an external observer. Trace the pinned launcher and lifecycle in Application/Application.cpp,
+    Library/Rainmeter.cpp, Library/Rainmeter.h, Library/Language.cpp, Library/UpdateCheck.cpp,
+    Library/SkinRegistry.cpp, Library/Skin.h, Library/RainmeterQuery.h, Library/TrayIcon.cpp and
+    Library/CommandHandler.cpp. The launch notes below are starting points. Confirm them against the pin and prove
+    the resulting behavior at runtime.
+    Preserve the external observer boundary in Docs/Architecture.md. Record any relevant lesson and its effect
+    on the plan. Escalate a material conflict before dependent work.
+
+procedure:
+  desktop_gate: >-
+    Use a fresh, disposable, interactive Windows x64 session with no existing user's profile attached or reused.
+    Prove the environment is disposable and the observer can access the interactive desktop, enumerate hidden
+    windows and inspect its own process. Record session type and desktop capability. A runner label, a nonzero
+    session ID or a successful compilation alone cannot demonstrate this. Do not launch on a shared desktop, in an
+    inaccessible or noninteractive session, or against an existing installation. If a hosted job lacks an
+    interactive desktop, preserve the observation and seek another already-authorized disposable route. Do not
+    enable auto-logon, create users or modify services to make the test pass.
+  profile_baseline: >-
+    Establish a baseline of Rainmeter processes and control, tray and skin windows before launching. Refuse an
+    existing or ambiguous target. Before launch, identify actual known folders and relevant per-user settings.
+    Cover roaming Rainmeter settings, Documents/Rainmeter, local application state and the per-user .rmskin and
+    Rainmeter.SkinInstaller associations. Use isolated profile provenance and write observation or equivalent
+    containment evidence, plus before/after comparisons. Report the boundaries and blind spots. An unchanged final
+    snapshot alone cannot exclude transient writes. Do not enumerate personal file contents or expose identifiers.
+  build: >-
+    Reuse the exact 1.1 procedure and verified controller at
+    https://github.com/arthurtspears/rainmeter/blob/59bae813c487cce842483ce68016cf88530c5aef/.github/workflows/native-baseline-1-1.yml
+    as the reference. Verify a pristine pinned checkout, no prior outputs, x64 tools, version 5.0.1.0, Release
+    with tests and unofficial metadata. Keep the native SHA override inside the disposable build child. Check
+    every exit code, generated header, dependencies, both native containers, counts and generated changes. Resolve
+    discrepancies before launch. Do not reuse the obsolete hard-coded test header check.
+  staging: >-
+    Stage the actual tested Rainmeter.exe and Rainmeter.dll together under a unique, empty, local, test-owned
+    directory outside existing profiles. Reject redirection through links or junctions. Verify SHA-256 before and
+    after staging and identify the loaded module. Do not install anything. Record the current build and hashes
+    even if they differ from 1.1.
+  language: >-
+    Include the English runtime language resource. The pinned Build/GenerateLanguages.ps1 accepts -Locale en
+    -RuntimeOnly -OutputDirectory with the staged Languages path. Verify Languages/1033.rmlang exists and is
+    usable. The native build alone does not establish runtime readiness.
+  portable_settings: >-
+    Pre-create a writable portable Rainmeter.ini beside the EXE, and a private, existing Skins folder. Prefer
+    launching the full staged EXE path **without arguments**. Confirm the actual portable path selection. A
+    missing INI can select AppData. A separate settings path can run EnsureSkinInstallerAssociation and write
+    per-user registry keys. An invalid SkinPath can fall back to Documents in default-location mode. Use a literal
+    absolute path for the existing folder. Do not rely on environment overrides.
+  configuration: >-
+    Use a minimal reviewed configuration with logging enabled, English selected, automatic updates disabled and no
+    startup actions, enabled layouts, desktop work area changes or pending update state. Start from clean data.
+    Document exact files, encoding and launch command with portable placeholders.
+  inactive_inventory: >-
+    Keep every skin inactive. An empty registry can open the no-available-skins dialog. A practical approach is to
+    stage just one reviewed, stock INI from the pinned source in its own discoverable subfolder with Active=0 for
+    that exact config. Never load it. Do not copy a default active layout. Distinguish discovery from activation.
+    Any modal error or unexpected activation invalidates the attempt.
+  observation: >-
+    Capture the returned process handle, creation time, PID, session, image path and loaded DLL path. Bound every
+    wait. Check ownership again immediately before each targeted operation. Match the unique hidden control window
+    (DummyRainWClass, title Rainmeter control window) and tray window (RainmeterTrayClass) to that same process.
+    Require responsive message processing beyond initialization and a defined observation interval without modal
+    errors. Window creation alone occurs too early to establish readiness.
+  shutdown: >-
+    For shutdown, inspect MainWndProc, DoQuitBang and the tray's IDM_QUIT handler. A bounded, targeted WM_COPYDATA
+    carrying the native !Quit request to the verified control HWND is one candidate. Confirm handling and actual
+    exit separately. Do not invoke a global Rainmeter.exe !Quit, broadcast, assume the first matching window
+    belongs to you or terminate by process name. On ambiguity, stop sending commands. On failure, report the phase
+    and leftovers, and clean only positively identified task-owned resources. Preserve failed attempts. Never
+    count forced cleanup as success.
+
+acceptance:
+  instance_isolation: >-
+    Clean preflight, a single matching owned process and window pair, matching session and tested binaries, and no
+    unrelated recipient or command forwarding. The INI-specific mutex does not scope global bang routing.
+  settings_isolation: >-
+    Corroborate the effective program, INI, settings and skin paths using actual startup log entries or targeted
+    runtime queries. Match canonical paths to the private root. Inspect generated files and changes.
+  zero_loaded_skins: >-
+    Prove no activation during initialization and steady state. Correlate known inactive configuration, runtime
+    logs and repeated enumeration of owned RainmeterMeterWindow windows, including hidden ones. For the sole known
+    config, the tray query in RainmeterQuery.h can corroborate absence. Distinguish successful null results from
+    failed or timed-out calls.
+  ordinary_exit: >-
+    Deliver an ordinary quit only to the reverified owned instance. Observe normal process termination with exit
+    code zero, window disappearance and no leftover owned process. A kill or runner teardown is a failed exit
+    test.
+  profile_protection: >-
+    Demonstrate the isolation boundary and observed write scope through shutdown. Compare protected paths and
+    registry state to preflight. Explain all changes and any observation limits. Leave 1.2 unchecked if isolation
+    or write coverage is inconclusive.
+
+qualification:
+  controls: >-
+    Test new observer checks against relevant negative cases before relying on them. Use safe synthetic inputs for
+    wrong ownership, failed observation, active skin detection or abnormal exit. Keep the full task 2.3 exercise
+    separate. Fix in-scope harness failures and rerun affected checks. Distinguish unavailable desktop,
+    environment, native defect and verifier failure. Do not patch the reference or silently downgrade evidence.
+  evidence: >-
+    Write a concise Docs/DisposableDesktop.md or extend an equivalent. Include an independently reproducible
+    procedure, exact setup and settings, observation methods, time limits, environment, tested identities,
+    evidence for each clause, generated changes, limitations, cleanup and links to verifier source, attempts and
+    results. Keep raw logs, machine paths, screenshots, binaries and profile data out of the public record. Prefer
+    the smallest reproducible solution. Keep any necessary reusable observer outside production and narrowly
+    scoped to 1.2.
+  planning_update: >-
+    Update Docs/Roadmap.md to retain the native evidence link, replace the stale statement that 1.1 is proposed,
+    and link the desktop record. Only after every clause passes, propose checking **only 1.2** in the active task
+    list. Expected candidate progress is 2/8. Leave 1.1 checked and the other six tasks untouched. The change
+    stays active. Make no performance or skin compatibility claims.
+    Preserve the task record links and handoff files. Validate both YAML files and their cross-references.
+  audit: >-
+    Review the full diff against current fork master, including staged and unstaged changes, new ASCII/LF text,
+    relative links, accidental outputs and removal of temporary automation. Run git diff --check, git diff
+    --cached --check and git diff --check origin/master...HEAD against verified refs. Run both planning checks
+    below and recheck task counts.
+  required_commands:
+    - npm exec --yes --package=@fission-ai/openspec@1.14.1 -- openspec validate establish-native-performance-baseline --strict --no-interactive
+    - npm exec --yes --package=@fission-ai/openspec@1.14.1 -- openspec validate --all --strict --no-interactive
+  review: >-
+    Follow the actual qualification and final push/PR checks through completion. Verify the actual checked-out
+    identities, attempts, source tree and any synthetic merge tree. Review feedback, repair within scope and
+    requalify affected evidence on the new head. Separate desktop qualification from inherited CI. Label your
+    review as self-review.
+
+recovery_and_return:
+  checkpoint: >-
+    Keep this issued order intact. Update handback.yaml on the assigned branch with material progress, failed
+    attempts, outstanding cleanup, last verified gate, next owner and exact resume action. Commit and push it
+    with meaningful changes and before a pause, block or return. Checkpoint before long work where Git, the PR
+    and CI would otherwise be insufficient for another session. Never store secrets, raw logs or personal paths.
+  resume: >-
+    Reconcile handback with live Git, PR, OpenSpec, actual job attempts and any review findings. Inspect pending
+    runs and existing effects before retrying. Reuse evidence only for matching inputs. Continue the first
+    unfinished authorized step. Hold only affected actions on missing authority, an ambiguous owner or drift.
+  identity: >-
+    Record exact tested revisions and trees, attempts and evidence links. Resolve the containing receipt commit
+    from Git history. Do not try to embed its own SHA. Bind final branch and synthetic merge checks to the
+    live PR head and actual checkout in the PR body. Do not create a commit just to record its own CI run.
+  ready: >-
+    Once the desktop evidence and local checks pass, commit the handback with the candidate. Use the PR body
+    for final candidate identity, run links, updated results and self-review. Return READY_FOR_ADMINISTRATOR_REVIEW
+    only after all required checks pass at the current head. The Administrator independently verifies the receipt,
+    live head and PR evidence. A pending check never counts as PASS.
+  blocked: >-
+    Return BLOCKED_TASK_1_2 only after independent work and authorized recovery are exhausted. Keep 1.2 unchecked.
+    Publish the partial handback, exact unmet prerequisite, risk, cleanup status, minimum owner action and resume
+    point. If publication is itself blocked, explicitly report the last verified remote checkpoint and local gap.
