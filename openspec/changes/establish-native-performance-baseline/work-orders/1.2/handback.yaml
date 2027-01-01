@@ -9,11 +9,11 @@ to: Administrator
 
 # Update this checkpoint in place. Git history retains previous checkpoints.
 # State describes this record. Verify live Git, PR and CI before any transition.
-state: PENDING
-phase: awaiting_dispatch
-last_verified_gate: Task 1.1 promoted and master CI passed. No task 1.2 runtime evidence yet.
+state: IN_PROGRESS
+phase: desktop_preflight
+last_verified_gate: Dispatch and promoted base verified; OpenSpec 1.14.1 strict checks passed, 1 of 8 complete. No task 1.2 runtime evidence yet.
 next_owner: Specialist
-next_action: On dispatch, verify the live branch, task list, PRs and runs before desktop preflight.
+next_action: Inspect the temporary desktop qualification workflow push run for the receipt commit. If desktop and profile preflight pass, proceed to the pinned build and observer. Otherwise preserve the actual failure and resolve only an authorized disposable route.
 base_commit: "69ac5e7346b0df1e3eae805a0bcb1a62db60ab02"
 base_tree: "c3694e21ed265713b569bad58a52e700ca494c54"
 
@@ -47,7 +47,8 @@ checks:
 # Retain failed attempts, remaining risks and precise recovery instructions.
 risks: []
 blockers: []
-outstanding_cleanup: []
+outstanding_cleanup:
+  - Remove temporary native-baseline-1-2 workflow and desktop-probe.ps1 before a final PR or blocked handback.
 owner_decision: null
 review_findings: []
 # Record final push and PR outcomes in the fork PR body after this commit.

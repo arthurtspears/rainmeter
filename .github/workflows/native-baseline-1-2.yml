@@ -1,0 +1,36 @@
+name: Native baseline 1.2 temporary desktop qualification
+
+on:
+  push:
+    branches:
+      - work/native-baseline-1-2/specialist
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    if: github.repository == 'arthurtspears/rainmeter'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact controller
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: arthurtspears/rainmeter
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Probe disposable interactive desktop
+        shell: pwsh
+        working-directory: controller
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:GITHUB_SHA) { throw 'Wrong controller checkout.' }
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0) { throw 'Controller tree unavailable.' }
+          Write-Host "Controller=$head tree=$tree Run=$env:GITHUB_RUN_ID Attempt=$env:GITHUB_RUN_ATTEMPT"
+          pwsh -NoProfile -NonInteractive -File ./openspec/changes/establish-native-performance-baseline/work-orders/1.2/desktop-probe.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Desktop preflight failed. No native application was launched.' }
