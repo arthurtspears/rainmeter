@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "config": "RainMeasureScheduled",
+  "file": "Scheduled.ini",
+  "timerMilliseconds": 2000,
+  "startupInput": 25,
+  "scheduledInputs": [25, 25, 75, 75, 25, 25],
+  "repeatAfterRefresh": true,
+  "quietMilliseconds": 4500,
+  "measureDividers": {"Fast": 1, "Slow": 2},
+  "barWidth": 160,
+  "counterPixelsPerAction": 16,
+  "notes": "Inputs are assigned from Step, advanced by Skin OnUpdateAction. The counter is advanced only by Bar OnUpdateAction. Refresh resets authored variables, not necessarily the native Counter."
+}

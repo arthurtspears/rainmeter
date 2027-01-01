@@ -8,26 +8,26 @@ from: Specialist
 to: Administrator
 
 # Update this checkpoint in place. Reconcile with the live branch, PR and CI before resuming.
-state: PENDING
-phase: awaiting_dispatch
-last_verified_gate: PR 3 promoted. Master passed 200 native tests. No task 2.1 runtime evidence yet.
+state: IN_PROGRESS
+phase: reference_capture
+last_verified_gate: Exact promoted base and dispatch verified, both native CI runs PASS, no overlap, pinned OpenSpec root/version verified at 2/8. Fixture and observer authored but not executed.
 next_owner: Specialist
-next_action: On dispatch, verify the fork, issued order, branch history, planning, PRs and any existing runs.
+next_action: Read the temporary qualification run for this commit. Verify exact controller/native source, actual desktop and tests, ordered sanitized callback and visual records, settings and cleanup. Repair in-scope failures; never generate expected events from source.
 base_commit: "44fd9d2c49a9d5fda6709635c84ebc62cf380cc5"
 base_tree: "9d106d1959204fc332c79f168ff56210b4d85805"
 
 evidence:
-  native_commit: null
-  native_tree: null
+  native_commit: "638f0309b20c44c1117e9646c9e60d75627cfcb4"
+  native_tree: "63dfd7ea0af39a13e6444c96f50c832eabe5e1bb"
   binary_sha256: {}
   fixture_revision: null
   fixture_hashes: {}
-  deterministic_inputs: null
+  deterministic_inputs: Tests/NativeBaseline/inputs.json
   desktop_and_settings: null
   qualification_attempts: []
   reference_trace: null
   visual_observations: null
-  source_review: null
+  source_review: Source trace at the native pin; scheduled TIMER_METER, divider gates, update-before-change, sizing pass, refresh update before OnRefreshAction, deferred unload and destruction. c74c1a5 requires actual settled visible pixels, not geometry alone.
   reproduction_record: null
   candidate_pr: null
   final_identity_source: Live fork PR for this branch, exact current head and actual checkout in each linked run.
@@ -52,9 +52,12 @@ checks:
 
 # Preserve failed attempts and unexpected native observations. State the next safe action.
 unexpected_observations: []
-risks: []
+risks:
+  - Desktop pixel capture requires actual unoccluded 96 DPI primary display and two stable samples at each observed logical boundary.
+  - Authored variables reset on refresh; native counter and action ordering must be observed rather than inferred.
 blockers: []
-outstanding_cleanup: []
+outstanding_cleanup:
+  - Remove temporary .github/workflows/native-baseline-2-1.yml before final PR or blocked handback.
 owner_decision: null
 review_findings: []
 # Record final push and PR outcomes in the fork PR body after this commit.
