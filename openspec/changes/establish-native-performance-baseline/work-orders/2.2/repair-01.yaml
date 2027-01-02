@@ -1,0 +1,63 @@
+id: rainmeasure-s2-2-2-repair-01
+order_id: rainmeasure-s2-2-2
+repository: arthurtspears/rainmeter
+change: establish-native-performance-baseline
+task: "2.2"
+from: Administrator
+to: Specialist
+state_at_issue: REPAIR_REQUIRED
+next_owner_at_issue: Specialist
+branch: work/native-baseline-2-2/specialist
+target: master
+pr: https://github.com/arthurtspears/rainmeter/pull/5
+work_order: openspec/changes/establish-native-performance-baseline/work-orders/2.2/work-order.yaml
+handback: openspec/changes/establish-native-performance-baseline/work-orders/2.2/handback.yaml
+review:
+  candidate: "07bd167e6ec92e2c8a75bc10705f5e10130bd6b3"
+  tree: "e371507533d6e48228e114cf8daedebf0fd2cbe4"
+  synthetic_merge: "15e17ac40a62e425913ed5f8dac212eaf31256a0"
+  qualification: https://github.com/arthurtspears/rainmeter/actions/runs/53268156900
+  push: https://github.com/arthurtspears/rainmeter/actions/runs/53268919494
+  pull_request: https://github.com/arthurtspears/rainmeter/actions/runs/53268992606
+  verified: >-
+    Independent Administrator review matched all 81 records, 9 emitted control diagnostics, identity
+    and result to the Windows job. Only the allowed quiet timing and sample count differed from 2.1.
+    All 11 tested file hashes matched. Native CI passed 200/200 on both final checkouts.
+    Local controls passed 11/11, as did both strict planning checks. The following additional
+    negative case blocks promotion. It does not invalidate the recorded live observations.
+finding:
+  file: Tests/NativeBaseline/compare-replay.mjs
+  location: Offline CLI at line 177 of the reviewed candidate
+  obligation: Reject malformed evidence and preserve the first observed discrepancy.
+  reproduce: >-
+    Serialize only the records array from replay-result.json to a temporary compact JSON file.
+    In the first visual object (position 7), replace the single "barPixels":40 with the raw
+    fragment below. Write text directly so no serializer collapses duplicates. Invoke
+    node Tests/NativeBaseline/compare-replay.mjs with the temporary file as its only argument.
+  conflicting_keys: '"barPixels":150,"barPixels":40'
+  escaped_alias: '"barPixels":150,"barPixe\u006cs":40'
+  observed: >-
+    Both forms returned PASS and exit 0 on Node 24.24.0. The value 150 alone returned DIVERGENCE
+    and exit 1. JSON.parse discards the first value before record validation. The live marker
+    parser already checks decoded key uniqueness.
+  expected: INVALID_EVIDENCE with exit 2 for duplicate fields within any single record.
+execution: >-
+  On dispatch resume the existing order and PR now. Reconcile live refs, receipt, review and CI.
+  This finding supersedes the previous ready state for the reviewed candidate. Bring this order
+  and its task link onto the Specialist branch once, after confirming the Administrator commit diff.
+  Use the existing handback for progress and completion. Preserve previous evidence and order.
+  Do not edit the Administrator branch. Reuse the existing PR. No promotion, archive or Task 2.3.
+acceptance:
+  - Reproduce the false pass with failing CLI tests before correction. Include escaped aliases.
+  - Reject duplicate decoded names before information is lost. Scope uniqueness per record.
+  - Keep valid repeated field names across records, frozen inputs and legitimate variations working.
+  - Preserve exit 1 for genuine behavioral differences and exit 2 for invalid evidence. Avoid echoing raw input.
+  - Keep live and offline handling consistent. Prefer a small shared validation path where practical.
+  - Rerun all comparator and capture tests, identity checks and applicable original order gates.
+return: >-
+  Follow the original publication and recovery rules. Requalify changed assets on hosted Windows
+  using the approved temporary workflow procedure and remove it before final review. Keep old
+  evidence bound to its original revisions. Verify final branch and PR checkouts, update the
+  handback and PR evidence, and return READY_FOR_ADMINISTRATOR_REVIEW at the new head.
+  If already repaired, verify the evidence before repeating any work. Report a genuine remaining
+  blocker under the original order. Approval and integration stay with the owner and Administrator.

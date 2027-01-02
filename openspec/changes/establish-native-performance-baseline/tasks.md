@@ -22,3 +22,4 @@
 - 1.2 [Specialist work order](work-orders/1.2/work-order.yaml) and [handback](work-orders/1.2/handback.yaml).
 - 2.1 [Specialist work order](work-orders/2.1/work-order.yaml) and [handback](work-orders/2.1/handback.yaml).
 - 2.2 [Specialist work order](work-orders/2.2/work-order.yaml) and [handback](work-orders/2.2/handback.yaml).
+- 2.2 [Administrator review and repair 01](work-orders/2.2/repair-01.yaml).
