@@ -17,9 +17,14 @@ Read its [design](../openspec/changes/establish-native-performance-baseline/desi
 [scenarios](../openspec/changes/establish-native-performance-baseline/specs/skin-workload-comparison/spec.md)
 and [task list](../openspec/changes/establish-native-performance-baseline/tasks.md).
 Task 1.1 qualification is recorded in the [original native build record](NativeBaseline.md).
-Task 1.1 is promoted; Task 1.2 qualification is recorded in the
-[disposable desktop record](DisposableDesktop.md) and proposed for review.
-No performance result exists yet.
+Tasks 1.1 and 1.2 are promoted; see the
+[disposable desktop record](DisposableDesktop.md). Task 2.1 characterization
+is recorded in the [scheduled update reference](ScheduledUpdateBaseline.md),
+with its [fixture](../Tests/NativeBaseline/Fixture/Scheduled.ini),
+[inputs](../Tests/NativeBaseline/inputs.json),
+[checked procedure](../Tests/NativeBaseline/Capture-ScheduledUpdate.ps1) and
+[observed reference data](../Tests/NativeBaseline/reference.json), proposed
+for review. No performance result exists yet.
 
 At each handoff check Git and the current PR first. Reconcile the task list
 with actual evidence. Update these links on graduation. Record the last

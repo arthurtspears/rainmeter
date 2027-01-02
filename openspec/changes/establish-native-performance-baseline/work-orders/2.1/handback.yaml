@@ -1,0 +1,84 @@
+order_id: rainmeasure-s2-2-1
+work_order: openspec/changes/establish-native-performance-baseline/work-orders/2.1/work-order.yaml
+repository: arthurtspears/rainmeter
+branch: work/native-baseline-2-1/specialist
+change: establish-native-performance-baseline
+task: "2.1"
+from: Specialist
+to: Administrator
+
+# Update this checkpoint in place. Reconcile with the live branch, PR and CI before resuming.
+state: READY_FOR_ADMINISTRATOR_REVIEW
+phase: candidate_publication
+last_verified_gate: Full pinned native scheduled characterization PASS. Actual 81-record sanitized stream reviewed with 61 callbacks, 14 settled visual checkpoints, completed unload, quiet interval and ordinary exit; all applicable local gates recorded below.
+next_owner: Administrator
+next_action: Independently review observed reference and source reconciliation, exact live non-draft fork PR and final branch/merge checkout evidence in its body. Owner promotion approval and graduation remain separate.
+base_commit: "44fd9d2c49a9d5fda6709635c84ebc62cf380cc5"
+base_tree: "9d106d1959204fc332c79f168ff56210b4d85805"
+
+evidence:
+  native_commit: "638f0309b20c44c1117e9646c9e60d75627cfcb4"
+  native_tree: "63dfd7ea0af39a13e6444c96f50c832eabe5e1bb"
+  binary_sha256:
+    Rainmeter.exe: CF1B020A9341ABFBF153D02CB5A09E007C70F2F88AA07D30C942CCC75262B71B
+    Rainmeter.dll: 72877D5BAB42EE685F1AB6AB763B6ABE56BF057977994071C73FB49AA411D0CE
+    Common_Test.dll: FEF94EB58920D7966B888446B6E7DDB3575DCF9698E8C8DEBED1B750586BB0B6
+    Languages/1033.rmlang: D3FA5D18BFA1D90E0663AA357EBBC498D2363B371916129CDEB2B42FFCC15A34
+  fixture_revision: "eb8d37b0513197dd79d2dcd2609c416e66350bfc"
+  fixture_hashes:
+    Fixture/Scheduled.ini: C81477F6BED76C39EC7DF93D70460586F7CFAC19FA643596A9FF569906EC0325
+    inputs.json: 6C90EE2DB5D386454816BC44A219212CA8A57BC2A5D0196BD123FC5785A74FA6
+  deterministic_inputs: Tests/NativeBaseline/inputs.json
+  desktop_and_settings: Docs/ScheduledUpdateBaseline.md
+  qualification_attempts:
+    - controller: "eb8d37b0513197dd79d2dcd2609c416e66350bfc"
+      tree: "d4e8e973f5ee3cabd8f957cf49060ca23d7adb44"
+      run: https://github.com/arthurtspears/rainmeter/actions/runs/53214964853
+      job: https://github.com/arthurtspears/rainmeter/actions/runs/53214964853/job/164792183317
+      attempt: 1
+      result: PASS
+      scope: Exact native build, all 200 tests, desktop and protection, actual callbacks, visible checkpoints, refresh, unload, quiet interval, ordinary exit and semantic settings.
+      inherited_build: https://github.com/arthurtspears/rainmeter/actions/runs/53214964734
+  reference_trace: Tests/NativeBaseline/reference.json
+  visual_observations: Tests/NativeBaseline/reference.json (14 kind=visual records correlated to actual Skin update sequences; removal and quiet records)
+  source_review: Docs/ScheduledUpdateBaseline.md (actual ordered observations reconciled against native update, section gate, change action initialization, bar success, refresh and deferred destruction; c74c1a5 motivates visible rows).
+  reproduction_record: Docs/ScheduledUpdateBaseline.md
+  candidate_pr: Live non-draft fork PR for this branch; exact checkout checks and candidate identity in PR body.
+  final_identity_source: Live fork PR for this branch, exact current head and actual checkout in each linked run.
+  self_review: Specialist self-review only; Administrator independently reviews actual reference and promotion candidate.
+
+# Use PASS, FAIL or NOT RUN with a reason or evidence link.
+acceptance:
+  original_runtime: {result: PASS, evidence: "Exact controller/native source, verified clean Release x64 5.0.1.0, fresh tested/staged/loaded SHA-256, desktop and fixture identity in record."}
+  fixture_and_input: {result: PASS, evidence: "Offline minimal bundled test-only fixture; 2s schedule, dividers 1/2, six manifest inputs after initial update repeated after refresh, independent bar action counter."}
+  event_trace: {result: PASS, evidence: "81 exact sanitized records from job; 61 callbacks in actual order, all startup, scheduled inputs, refresh and unload; no unexpected divergence or late callbacks."}
+  visual_checkpoints: {result: PASS, evidence: "14 settled independent visible row observations; 40/120 green pixels and 16..112 yellow pixels per pass with decoded counts 1..7; verified removal record."}
+  lifecycle: {result: PASS, evidence: "Owned verified process/control/tray/query, actual runtime path settings, refresh completion, close and destroyed HWND, 4616 ms / 37 quiet samples, zero exit and leftovers."}
+  reproducibility: {result: PASS, evidence: "Exact commit/tree, toolchain, hashes, manifest, capture scripts, actual JSON, method, limits and source review in Docs/ScheduledUpdateBaseline.md."}
+checks:
+  desktop_and_profile_preflight: {result: PASS, evidence: "Fresh standard hosted console, actual WinSta0/Default and input desktop, hidden self-window enumeration, protected roots/keys absent; gate repeated."}
+  native_build_dependencies_and_tests: {result: PASS, evidence: "Clean pinned native build, five dependency scans, 200/200 combined and 144/144 Common plus 56/56 Library separately."}
+  observer_controls: {result: PASS, evidence: "Actual target parser and C# compilation, original build controls, ownership/delivery/exit guards, transient scratch write and visual decoder rejections."}
+  semantic_settings_diff_and_cleanup: {result: PASS, evidence: "Active 0 -> 1 -> 0, final configured key map identical, fixture/data unchanged, only expected staged items; zero protected events/errors or registry signals; no Rainmeter leftovers."}
+  scope_diff_links_and_yaml: {result: PASS, evidence: "Full fork-base candidate audit, preserved issued order and prior receipts, ASCII/LF, JSON stream equality, YAML identities, relative links and only 2.1 newly checked."}
+  openspec_change_strict: {result: PASS, evidence: "OpenSpec CLI 1.14.1 strict active change validation."}
+  openspec_all_strict: {result: PASS, evidence: "OpenSpec CLI 1.14.1 strict all validation."}
+
+# Preserve failed attempts and unexpected native observations. State the next safe action.
+unexpected_observations: []
+risks:
+  - Desktop pixel capture requires actual unoccluded 96 DPI primary display and two stable samples at each observed logical boundary.
+  - Authored variables reset on refresh; observed native Counter continued through ticks 1-14. Actual order and intermediate values are preserved.
+  - Pixel sampling covers two rows, not arbitrary devices, frame histories, DPI or processes. The rendering setting is verified; no independent GPU telemetry.
+  - Named profile paths and keys observed, not system-wide process-attributed writes. Semantic settings match; exact changed INI bytes not captured.
+  - Behavioral instrumentation perturbs work; no performance claim.
+blockers: []
+outstanding_cleanup: []
+owner_decision: null
+review_findings:
+  - Actual reference JSON equals the captured sanitized stream in order, with no inferred, dropped or normalized events.
+  - Same green fill with incremented visible yellow counter confirmed; observed slow due steps 0/2/4/6; update before change; initialization and refresh do not emit initial change callbacks.
+  - No production source, existing workflow, build script, installer or shipped skin changes. Temporary qualification workflow removed; test-only reproduction scripts retained.
+  - Only 2.1 newly checked; baseline change stays active. Final push and PR checks remain required before returning.
+# Record final push and PR outcomes in the fork PR body after this commit.
+# Administrator review and owner approval are separate, subsequent gates.
