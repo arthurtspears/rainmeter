@@ -7,7 +7,13 @@ controls, native tests and isolation gates passed on attempt 1. The
 the oracle; the [fresh sanitized evidence](../Tests/NativeBaseline/replay-result.json)
 is actual output recorded separately, not replacement expectations.
 
-## Exact identities and observed result
+Administrator review subsequently identified an offline duplicate-property
+false PASS at the first candidate. The first run below remains historical
+evidence at its original controller; it is not qualification of the repaired
+decoder. See [Repair 01](#repair-01-duplicate-json-properties) for the
+renewed evidence.
+
+## Original identities and observed result
 
 | Identity | Commit | Tree |
 | --- | --- | --- |
@@ -102,13 +108,18 @@ The second command accepts an array of records, not the surrounding metadata
 object. It checks the three frozen file hashes before reading expectations.
 It emits one JSON result; exit 0 = behavior match, 1 = divergence, 2 =
 invalid/incomplete evidence. An offline match does not certify live capture.
+Both ingestion paths now reject duplicate decoded property names before
+whole-object JSON decoding. Offline duplicate evidence returns exit 2 with
+DUPLICATE_JSON_PROPERTY and its one-based record position, and can retain a
+separate earlierDivergence from a complete valid prefix. A malformed live
+marker still fails capture and retains any earlier valid behavioral difference.
 
 The desktop replay uses [the 2.1 observer](../Tests/NativeBaseline/Capture-ScheduledUpdate.ps1)
 unchanged, including the profile monitors, process/window ownership,
 targeted transport, real pixel decoder, ordinary-exit and semantic settings
 gates. [The replay wrapper](../Tests/NativeBaseline/replay-scheduled.mjs)
 runs only in the authorized GitHub-hosted Windows x64 runner context.
-Use the exact tested temporary workflow (linked above) on the assigned fork
+Use the exact tested temporary repair workflow (linked in Repair 01) on the assigned fork
 branch; do not run the observer on a personal machine or existing profile.
 The controller and native checkouts are separate, and the native checkout
 is pristine before build (no cache or BuildOut). The workflow performs the
@@ -230,3 +241,105 @@ evidence only. There is no performance metric or speedup claim. General
 lifecycle fault injection, timeout and cleanup recovery are Task 2.3,
 not included here. Independent Administrator review and owner promotion
 authorization remain separate from Specialist self-review.
+
+
+## Repair 01 - duplicate JSON properties
+
+The [Administrator repair order](../openspec/changes/establish-native-performance-baseline/work-orders/2.2/repair-01.yaml)
+was incorporated by fast-forward to its exact dispatch commit
+`cebd0a7f4a6904e81b5fc208177f2814817280b6`, directly after reviewed candidate
+`07bd167e6ec92e2c8a75bc10705f5e10130bd6b3`. Independent review verified the
+original actual live evidence, all 81 records, nine control objects, eleven
+asset hashes, native CI and planning checks. The blocking finding was that
+offline JSON.parse silently kept the final value of a repeated property.
+Inserting raw duplicate text (not serializing a duplicate object) into the
+previous actual replay produced a false PASS despite an earlier wrong value.
+
+Local RED: Node 24.24.0, unchanged comparator, 13/16 tests passed, three
+failed with exit 1. The literal and escaped alias mutations at position 7
+and an identical duplicate at position 80 each incorrectly returned
+PASS/0. A sole wrong value still returned DIVERGENCE/1, and valid escaped
+names passed. Local GREEN: 18/18, exit 0. Two additional tests exercise
+mixed invalid evidence/earlier divergence, and object scope, escaped
+delimiters, nested duplicates and private diagnostic content.
+
+The shared [strict JSON decoder](../Tests/NativeBaseline/strict-json.mjs)
+scans bounded raw input before whole-document JSON.parse, consumes entire
+strings with escaped delimiters, and decodes names into a separate set per
+object. JSON.parse still validates grammar. Valid repeated field names
+across records are legal. No raw duplicate name or input is printed.
+The offline CLI reports INVALID_EVIDENCE even when an earlier valid
+prefix differs, retaining that difference separately. The live capture
+preserves its existing contract: an observed divergence remains exit 1,
+with capture FAIL when a later marker is malformed. Neither can pass as
+valid capture. No native, original observer, or frozen fixture changes.
+
+| Repair control | Local observed outcome |
+| --- | --- |
+| Literal conflicting barPixels at record 7 | INVALID_EVIDENCE / 2, DUPLICATE_JSON_PROPERTY, position 7 |
+| Escaped conflicting alias at record 7 | INVALID_EVIDENCE / 2, DUPLICATE_JSON_PROPERTY, position 7 |
+| Identical duplicate samples at record 80 | INVALID_EVIDENCE / 2, DUPLICATE_JSON_PROPERTY, position 80 |
+| Unique escaped property, fields repeated across records | PASS / 0, 81 records |
+| Unmasked wrong bar at record 7 | DIVERGENCE / 1, FIELD_MISMATCH, barPixels 40 vs 150 |
+| Malformed JSON syntax | INVALID_EVIDENCE / 2 |
+| Earlier wrong bar and later duplicate | INVALID_EVIDENCE / 2 at 80, earlierDivergence at 7 |
+| Nested escaped private-name duplicate | INVALID_EVIDENCE / 2, position 2, no raw name |
+| Escaped duplicate in live marker | INVALID_EVIDENCE / 2, capture FAIL, MALFORMED_MARKER at 7 |
+| Live wrong bar then malformed marker | DIVERGENCE / 1 at 7, capture FAIL, parseFailureAt 80 |
+
+### Renewed hosted qualification
+
+- Controller `97ec8eb51d61e3f47ac769a557e1b5ec7a29d607`, tree
+  `97a0de1f3422fd659cc81f0ad88313a2b4581461`.
+- [Run 53275792479, job 164986778491, attempt 1](https://github.com/arthurtspears/rainmeter/actions/runs/53275792479/job/164986778491):
+  all steps PASS, including the fresh original native build, desktop
+  preflight, parser and C# compilation, controls, capture and comparison.
+  [Temporary workflow at exact controller](https://github.com/arthurtspears/rainmeter/blob/97ec8eb51d61e3f47ac769a557e1b5ec7a29d607/.github/workflows/native-baseline-2-2-repair-01.yml)
+  is removed from the final tree. Same original native commit and tree,
+  qualified desktop image, toolchain and build options as the first run.
+- [Renewed actual sanitized evidence](../Tests/NativeBaseline/replay-repair-01-result.json)
+  includes the fresh identity, environment, 13 asset SHA-256 values,
+  all 81 emitted live records, actual comparison and capture result,
+  nine original and ten repair-control diagnostics (hosted Node 22.24.0),
+  and local RED/GREEN outcomes. No raw observer log is retained.
+- Native build: 5 dependency scans, combined 200/200, separate Common
+  144/144 and Library 56/56, zero failed or skipped. All 18 hosted tests
+  passed. The nine original diagnostic objects are identical to the first
+  run; all ten renewed repair control objects were observed in the job log.
+- Actual capture PASS, child exit 0, completion, desktop, identity,
+  and semantic settings/protected scope gates PASS. Staged and loaded
+  executable and DLL hashes matched the fresh binary hashes. Neither is
+  required to match the prior build's binary hash.
+- Independent field-by-field readback reproduced the live comparison:
+  81 records, 61 callbacks, 14 visuals. Exactly one field differed from the
+  frozen reference: at position 80, durationMs 4616 to 4607. Both record
+  37 samples; all other fields, including all visible widths, match
+  exactly. Process alive, zero callbacks during quiet, ordinary targeted
+  exit and cleanup PASS. The repaired offline CLI independently accepted
+  the actual array (exit 0). No unexpected live observation or failed live
+  qualification attempt.
+- All 13 tested file hashes were independently matched to the controller
+  and candidate bytes. The three frozen inputs and original observer,
+  including the historical replay JSON, are unchanged. Original live
+  evidence is not overwritten.
+
+| Fresh file | SHA-256 |
+| --- | --- |
+| Rainmeter.exe | `17A7594C0D6E518DDC3B8788E59F86D8AEA48496A9E9A74A34B0612FC4C980F1` |
+| Rainmeter.dll | `84BE577671446D721284FC41C30C250FD62D8045256DD56B03F87E05EFE02B5F` |
+| Common_Test.dll | `BFA76A9D5256DD009CC70C7920EA4204CE397D98D4AC6C1BD1680DE480B0DEA9` |
+| English 1033.rmlang | `D3FA5D18BFA1D90E0663AA357EBBC498D2363B371916129CDEB2B42FFCC15A34` |
+
+Inherited [controller push CI](https://github.com/arthurtspears/rainmeter/actions/runs/53275792348/job/164986777643)
+and [controller PR CI](https://github.com/arthurtspears/rainmeter/actions/runs/53275796690/job/164986792325)
+each passed 200/200. The latter checked synthetic merge
+`51f57646b3ca5b8f9b6d2ffeedcde86c3e076871`, tree
+`1ec0ed8c7f792faa7e03caa1fd1aaf43d53a0498`, with parents advanced
+master and controller. While the repair ran, owner-promoted planning
+PR #6 advanced master to `db31a4462a7ad565203e72acaf10217dfd7e62bd`,
+tree `cdb9180aa4c5e05d2ffe8a84514e6f4308a2830e`. Its
+[master CI](https://github.com/arthurtspears/rainmeter/actions/runs/53275158917/job/164984785354)
+passed 200/200. The compatible master update is merged into the Specialist
+branch; new planning is preserved, with no work on subsequent tasks or
+changes to PR #6. No exercised asset or native source changed. The final
+branch and PR CI identities are bound in the existing PR #5 body.

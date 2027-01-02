@@ -14,7 +14,9 @@ changing how Rainmeter schedules updates or redraws a skin.
   input change and a visible action counter. Capture a trace from the original
   engine before defining the expected sequence.
 - Provide a comparison report that checks observable behavior first, quantifies
-  idle and active CPU cost, and identifies noisy or incompatible pairs.
+  idle and active process CPU time, private bytes and working set, and
+  identifies noisy or incompatible pairs. Preserve each metric separately
+  so that a CPU saving cannot hide a higher memory footprint.
 - Demonstrate the procedure with two independent runs of the same revision.
   Use that control to interpret later before and after comparisons.
 

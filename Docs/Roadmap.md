@@ -1,7 +1,7 @@
 # Make existing skins cheaper to run
 
-The first question is how much CPU Rainmeter needs to keep an existing skin
-up to date. A lower number only helps if users still see the right values,
+Measure the CPU time and memory needed to keep an existing skin up to date.
+A lower number only helps if users still see the right values,
 their actions run on schedule and their graphs keep the right history.
 
 ## Resume here
@@ -25,7 +25,8 @@ with its [fixture](../Tests/NativeBaseline/Fixture/Scheduled.ini),
 [checked procedure](../Tests/NativeBaseline/Capture-ScheduledUpdate.ps1) and
 [observed reference data](../Tests/NativeBaseline/reference.json).
 Task 2.2 fresh replay and comparison is [recorded](ScheduledUpdateReplay.md)
-with [fresh evidence](../Tests/NativeBaseline/replay-result.json),
+with [renewed repair evidence](../Tests/NativeBaseline/replay-repair-01-result.json),
+[original historical evidence](../Tests/NativeBaseline/replay-result.json),
 [comparator](../Tests/NativeBaseline/compare-replay.mjs) and
 [offline controls](../Tests/NativeBaseline/compare-replay.test.mjs), proposed
 for review. No performance result exists yet.
@@ -35,29 +36,40 @@ with actual evidence. Update these links on graduation. Record the last
 reproducible result, the next decision and any reason work cannot continue.
 Avoid maintaining a second copy of task progress here.
 
-## How to grow the investigation
+## Performance priorities and sequence
 
-1. Establish the reference on a small skin. Deliberately remove an event
-   from a test trace and confirm the comparison detects it.
-2. Extend characterization where the next extraction needs it. Candidates
-   include dynamic options, paused and disabled measures, forced updates,
-   visibility changes, skipped ticks, transitions and nested action dispatch.
-   A narrow first extraction might separate divider eligibility from action
-   dispatch. Let traces and code dependencies determine the order.
-3. Add focused tests to each extracted piece. Keep the original end-to-end
-   checks. Record the previous accepted build against every runtime change,
-   plus periodic comparisons to the original and a separately pinned newer
-   upstream. Compare under matching conditions. Report regressions too.
-4. Expand to representative user workloads. Start with the bundled
-   [illustro System](../Build/Skins/illustro/System/System.ini) skin. A local,
-   trusted [Gadgets](https://github.com/SilverAzide/Gadgets) All CPU Meter
-   installation is a candidate for higher load. Pin the actual package,
-   configuration, enabled components and sensor dependencies. Distinguish
-   configured sections from active work. Keep third-party content external.
-5. Profile before selecting a fix. Investigate layout, text caching, duplicate
-   acquisition, callback cost or redraw work only where evidence points.
-   Add targeted measurements such as redraw count, allocation rate, GPU cost
-   or tail latency at that point. Verify a gain survives ordinary workloads.
+Existing skins should benefit without editing an INI or installing a new
+provider. Keep idle overhead low and evaluate smoothness and foreground
+impact on hardware representative of the claim.
+
+| Priority | What guides the decision | When |
+| --- | --- | --- |
+| P0 | Existing behavior, idle and active CPU, private bytes and working set | S1-S3 and every candidate |
+| P0 | Responsiveness, frame pacing and foreground application impact | Representative desktop and gaming trials from S4 |
+| P1 | GPU time and memory, acquisition calls, allocations, dispatches, redraws, presents and waits | When cheap to observe or needed to explain a result |
+
+Action order and counts required to prove behavior remain mandatory.
+Extra profiling counters are optional. Keep their overhead outside clean
+timing runs. Investigate GPU and compositor cost before crediting offload.
+
+1. **S1-S3.** Qualify native isolation, protect behavior through replay
+   and driver failure tests, then establish repeatable CPU and memory
+   controls. Finish the [active change](../openspec/changes/establish-native-performance-baseline/tasks.md)
+   before broadening the workload.
+2. **S4.** Baseline representative desktops on the original engine.
+   Start with the [workload plan](DesktopPerformance.md). Record environment
+   gaps explicitly. Keep available tests moving when a display is unavailable.
+3. **S5.** Profile the dominant cost under a workload that reproduces it.
+   Test acquisition, layout, drawing and presentation hypotheses against
+   measured evidence. Select a bounded experiment or record why to defer.
+4. **S6.** Make one native optimization with a focused regression test.
+   Compare against the last accepted build and periodically the pinned
+   original and a separately identified newer upstream. Repeat the control,
+   representative workloads and affected compatibility cases. Publish
+   regressions and unresolved trade-offs alongside gains.
+
+S4 onward is a research sequence. Scope the next OpenSpec change from the
+completed control. Keep fixes separate from extraction and performance PRs.
 
 Use [the contribution route](Branching.md) for isolated tests, corrections
 and optimizations. A broad refactor need never be the price of taking a fix.

@@ -6,21 +6,27 @@ change: establish-native-performance-baseline
 task: "2.2"
 from: Specialist
 to: Administrator
-state: IN_PROGRESS
-phase: repair_01_qualification
-next_owner: Specialist
-base_commit: "a353f4802679cdf16b724cad877fa6101b47225f"
-base_tree: "fd3cc813b99926a518dc3aa203f6440e704081ce"
+state: READY_FOR_ADMINISTRATOR_REVIEW
+phase: repair_01_candidate_publication
+next_owner: Administrator
+base_commit: "db31a4462a7ad565203e72acaf10217dfd7e62bd"
+base_tree: "cdb9180aa4c5e05d2ffe8a84514e6f4308a2830e"
+original_base_commit: "a353f4802679cdf16b724cad877fa6101b47225f"
+original_base_tree: "fd3cc813b99926a518dc3aa203f6440e704081ce"
 last_verified_gate: >-
-  Repair 01 RED reproduced both Administrator false passes and an identical late
-  duplicate (13/16 passed, 3 failed); GREEN 18/18 local Node 24.24.0. Original
-  live observation evidence remains valid at its original controller only.
+  Repair 01 fresh hosted Windows qualification attempt 1 PASS: original native
+  source, 200/200 combined and 144/56 separate tests, desktop, isolation,
+  18/18 local and hosted controls, all 13 asset hashes, actual complete capture
+  and frozen comparison PASS. Independent readback: 81 records, 61 callbacks,
+  14 visuals; only durationMs 4616 to 4607 at record 80 differs; 37 polls.
+  Compatible master advancement from promoted PR 6 reconciled without changing
+  tested assets. Final branch and PR checkout results are bound in PR 5 body.
 next_action: >-
-  Publish this checkpoint and qualify the repaired controller on a fresh hosted
-  Windows desktop using the recovered temporary workflow. Inspect actual log
-  records, controls, identity and tested hashes; remove the workflow, preserve
-  original evidence, publish the repaired candidate, then verify final branch
-  and PR checkouts and review feedback.
+  Administrator independently review the repaired candidate and renewed actual
+  evidence, including RED/GREEN duplicate controls and prior divergence, tested
+  hashes, unchanged frozen and historical evidence, scope against current master,
+  final branch and PR checkout/job/attempt identities and review feedback in PR 5.
+  Await owner's promotion approval; no graduation or task 2.3 by Specialist.
 dispatch_identity: Resolve the commit adding this work order from Git history. Actual dispatch 0767d6a4c6888bdbf3380f71da7c7333222f546d, tree 99642e61cc3e3cfb44f0f813e660b70ab79e9834.
 evidence:
   promoted_master: https://github.com/arthurtspears/rainmeter/actions/runs/53224941378
@@ -67,15 +73,15 @@ review_findings:
   - Actual emitted records compared against frozen reference independently; only durationMs and samples differ at position 80, as allowed.
   - All 11 tested asset bytes unchanged at final candidate; original fixture, reference, inputs and observer preserved.
   - Administrator reviewed candidate 07bd167e6ec92e2c8a75bc10705f5e10130bd6b3; live evidence independently verified, offline duplicate-key false PASS blocks promotion.
-  - Repair 01 local RED and GREEN completed; renewed qualification pending.
+  - Repair 01 RED reproduced false PASS on three cases; GREEN 18/18. Hosted renewed qualification and independent readback PASS.
+  - Specialist self-review of shared decoder, per-object scope, sanitized error handling, original reference and capture semantics passed; independent Administrator renewed review remains pending.
 unexpected_observations: []
 risks:
   - One authored workload, 96 DPI primary display, two sampled visible rows, software rendering setting verified but not independent GPU telemetry.
   - Bounded named path/key monitoring, semantic rather than bytewise settings comparison. Raw outputs remain disposable runner-local.
   - Offline comparison does not prove live capture; complete child exit, identity, desktop and lifecycle evidence required. No timing or speedup claim.
 blockers: []
-outstanding_cleanup:
-  - Remove the temporary repair qualification workflow before final publication.
+outstanding_cleanup: []
 owner_decision: null
 repair_01:
   order: openspec/changes/establish-native-performance-baseline/work-orders/2.2/repair-01.yaml
@@ -84,5 +90,44 @@ repair_01:
   reviewed_tree: "e371507533d6e48228e114cf8daedebf0fd2cbe4"
   red: {result: FAIL_AS_EXPECTED, node: "24.24.0", exit: 1, tests: 16, passed: 13, failed: 3, observation: "Literal and escaped conflict at 7 and identical duplicate at 80 each falsely returned PASS/0."}
   green: {result: PASS, node: "24.24.0", exit: 0, tests: 18, passed: 18, failed: 0, observation: "All original tests plus per-object uniqueness, decoded aliases, private nested keys, mixed invalid/divergence, legitimate escaped names and live marker tests."}
-  qualification: {result: PENDING, scope: "Fresh original native build and replay, all controls, tested hashes, final checkout CI and feedback."}
-  publication: {result: PENDING, pr: "https://github.com/arthurtspears/rainmeter/pull/5"}
+  controller_commit: "97ec8eb51d61e3f47ac769a557e1b5ec7a29d607"
+  controller_tree: "97a0de1f3422fd659cc81f0ad88313a2b4581461"
+  qualification:
+    result: PASS
+    run: https://github.com/arthurtspears/rainmeter/actions/runs/53275792479
+    job: https://github.com/arthurtspears/rainmeter/actions/runs/53275792479/job/164986778491
+    attempt: 1
+    scope: "Fresh original native build and replay, 18/18 tests, 13 hashes, 9 original and 10 repair control objects, 81 actual records."
+    evidence: Tests/NativeBaseline/replay-repair-01-result.json
+  inherited_controller_ci:
+    push: {result: PASS, job: "https://github.com/arthurtspears/rainmeter/actions/runs/53275792348/job/164986777643", checkout: "97ec8eb51d61e3f47ac769a557e1b5ec7a29d607", attempt: 1, native_tests: "200/200"}
+    pr: {result: PASS, job: "https://github.com/arthurtspears/rainmeter/actions/runs/53275796690/job/164986792325", checkout: "51f57646b3ca5b8f9b6d2ffeedcde86c3e076871", tree: "1ec0ed8c7f792faa7e03caa1fd1aaf43d53a0498", attempt: 1, native_tests: "200/200"}
+  master_reconciliation:
+    commit: "db31a4462a7ad565203e72acaf10217dfd7e62bd"
+    tree: "cdb9180aa4c5e05d2ffe8a84514e6f4308a2830e"
+    evidence: "Owner-promoted PR 6; actual master CI 200/200, job https://github.com/arthurtspears/rainmeter/actions/runs/53275158917/job/164984785354. Only planning/doc changes; clean merge; no changed qualification assets."
+  publication:
+    pr: https://github.com/arthurtspears/rainmeter/pull/5
+    evidence: "Final receipt commit, exact branch and synthetic merge checkout, job/attempt outcomes and review feedback bind to the live PR body after push."
+acceptance:
+  fresh_replay: {result: PASS, evidence: "Renewed hosted run 53275792479 job 164986778491 attempt 1, original pristine source and all native, desktop, isolation, ownership, complete capture and ordinary exit checks."}
+  ordered_trace: {result: PASS, evidence: "81 actual records; 61 callbacks and 14 visuals; only quiet duration changed from 4616 to 4607; no normalization."}
+  visual_and_timing: {result: PASS, evidence: "Exact 14 visible checkpoints, removal at 79, close boundary 78, 4607 ms/37 polls, process alive, zero callbacks."}
+  diagnostics: {result: PASS, evidence: "Duplicate decoded names rejected with exit 2; genuine difference exit 1; valid exit 0; earlier divergence remains separately available in offline invalid evidence and in live capture FAIL."}
+  controls: {result: PASS, evidence: "18/18 local Node 24.24.0 and hosted Node 22.24.0; 9 original diagnostic objects identical; 10 repair-control objects retained."}
+  reproduction: {result: PASS, evidence: "Docs/ScheduledUpdateReplay.md and separate renewed JSON bind controller, actual fresh hashes, all records and controls; original evidence unmodified."}
+checks:
+  frozen_inputs: {result: PASS, evidence: "All three frozen input SHA-256 values and original observer plus historical replay match; all 13 renewed tested asset bytes verified."}
+  native_and_desktop: {result: PASS, evidence: "5 dependency scans, 200/200 combined, 144/56 separate; parser/C# compile; 3 desktop/profile gates; capture and cleanup PASS."}
+  missing: {result: PASS, evidence: "MISSING_EVENT at 9, tick 2, Bar.update absent, next Skin.update."}
+  reordered: {result: PASS, evidence: "REORDERED_EVENT at 17, tick 4, expected Fast.update, observed Fast.change."}
+  visible_counter: {result: PASS, evidence: "FIELD_MISMATCH at 11, tick 2, boundary 10, counterPixels 32 vs 16."}
+  late_callback: {result: PASS, evidence: "EXTRA_EVENT at 80, tick 14, after confirmed removal 79."}
+  duplicate_literal: {result: PASS, evidence: "Actual CLI INVALID_EVIDENCE/2, DUPLICATE_JSON_PROPERTY, position 7."}
+  duplicate_escaped: {result: PASS, evidence: "Actual CLI INVALID_EVIDENCE/2, decoded alias at position 7."}
+  duplicate_identical: {result: PASS, evidence: "Actual CLI INVALID_EVIDENCE/2, duplicate samples at position 80."}
+  valid_and_mixed: {result: PASS, evidence: "Unique escaped field and repeated names across records PASS/0; wrong bar DIVERGENCE/1; later duplicate INVALID_EVIDENCE/2 with earlierDivergence at 7; nested private name redacted; live duplicate and mixed capture FAIL."}
+  scope_and_diff: {result: PASS, evidence: "Original and Administrator orders, historical receipts, frozen assets and new master planning intact; ASCII/LF, YAML, JSON, links and paths checked; only 2.2 newly checked; temporary workflow removed."}
+  openspec_change_strict: {result: PASS, evidence: "Pinned OpenSpec 1.14.1 strict no-interactive on reconciled candidate."}
+  openspec_all_strict: {result: PASS, evidence: "Pinned OpenSpec 1.14.1 strict no-interactive all, 4/8."}
+  specialist_self_review: {result: PASS, evidence: "Shared bounded lexical scan and JSON grammar validation, no raw input echo, earlier divergence retained, actual native evidence independently verified; no production or observer edits; final checkout CI and feedback in PR."}
