@@ -13,9 +13,9 @@
 
 ## 3. Establish the cost comparison
 
-- [ ] 3.1 Add timed idle and active samples outside trace capture. Verify user plus kernel CPU units against known deltas, reject stalled workloads and zero-duration samples, and document the report fields and sampling command.
-- [ ] 3.2 Test comparison decisions with fixed report pairs. Cover missing identity, different settings, insufficient samples, lost callbacks, noise, inconsistent direction and resolvable changes in both directions. Document precedence and the signed result.
-- [ ] 3.3 Run two independent series on the same build. Verify matching behavior and counts, record each condition's variation and protocol, and confirm the control claims no improvement. Make the sanitized evidence and reproduction steps available for the first extraction.
+- [ ] 3.1 Add timed idle and active samples outside trace capture. Verify user plus kernel CPU units against known deltas. Record private bytes and total working set for the owned process. Test byte units, timestamps, coverage, missing reads and summaries. Check probe cost, reject stalled workloads and zero-duration samples, and document the protocol and command.
+- [ ] 3.2 Test comparison decisions with fixed report pairs. Cover missing identity, different settings, insufficient samples, lost callbacks, noise, inconsistent direction and resolvable changes in both directions. Test missing memory samples and lower CPU with higher memory. Document precedence, signed results and trade-offs per metric and condition.
+- [ ] 3.3 Run two independent series on the same build. Verify matching behavior and counts, record each metric's variation and noise floor by condition, freeze the protocol, and confirm the control claims no improvement. Make the sanitized evidence and reproduction steps available for the first extraction.
 
 ## Task records
 

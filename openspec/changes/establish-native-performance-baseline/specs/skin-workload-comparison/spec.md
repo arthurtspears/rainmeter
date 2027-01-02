@@ -39,10 +39,21 @@ It SHALL distinguish startup, steady updates, refresh and unload.
 
 ### Requirement: Report comparable cost
 
-The tool SHALL report separate idle and active process CPU time per elapsed
-second with units, raw repetitions, sample counts, spread and the comparison
-decision. A performance claim SHALL require matching behavior, equivalent
-conditions and a difference beyond the declared repeatability threshold.
+For idle and active conditions the tool SHALL report process CPU milliseconds
+per elapsed second, private bytes and total working set bytes separately.
+It SHALL retain raw measurements, units, sample counts, spread, protocol
+and a decision for each metric and condition. A performance claim SHALL
+require matching behavior, equivalent conditions and a difference beyond
+the declared repeatability threshold for that metric and condition.
+
+#### Scenario: Memory sampling is incomplete
+- **WHEN** a memory counter fails its declared coverage rule
+- **THEN** the report identifies the gap, marks that metric inconclusive and makes no overall improvement claim
+- **AND** failed reads are never replaced with zero or another metric
+
+#### Scenario: CPU and memory move in opposite directions
+- **WHEN** a repeatable CPU reduction accompanies a repeatable increase in private bytes or working set
+- **THEN** the report shows both signed changes as a trade-off and preserves the separate memory readings
 
 #### Scenario: Repeatability control
 - **WHEN** two independent series from the same binaries complete under matched conditions
@@ -53,5 +64,9 @@ conditions and a difference beyond the declared repeatability threshold.
 - **THEN** the report gives the signed difference for the affected workload and retains the evidence needed to reproduce it
 
 #### Scenario: Comparison lacks evidence
-- **WHEN** a required identity is missing, conditions differ, samples are insufficient or the observed difference falls within noise
-- **THEN** the report labels the cost comparison inconclusive with a reason and makes no speedup claim
+- **WHEN** a required run identity is missing, behavior differs, the run is incomplete or conditions differ
+- **THEN** the report excludes the pair from performance claims and gives the reason
+
+#### Scenario: A metric lacks resolution
+- **WHEN** a metric has insufficient samples, inconsistent direction or a median difference within its noise floor
+- **THEN** the report labels that result inconclusive with a reason and makes no improvement claim for it
