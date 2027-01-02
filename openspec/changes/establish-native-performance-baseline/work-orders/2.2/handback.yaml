@@ -4,62 +4,76 @@ repository: arthurtspears/rainmeter
 branch: work/native-baseline-2-2/specialist
 change: establish-native-performance-baseline
 task: "2.2"
-from: Administrator
-to: Specialist
-state: IN_PROGRESS
-phase: fresh_native_qualification
-next_owner: Specialist
+from: Specialist
+to: Administrator
+state: READY_FOR_ADMINISTRATOR_REVIEW
+phase: candidate_publication
+next_owner: Administrator
 base_commit: "a353f4802679cdf16b724cad877fa6101b47225f"
 base_tree: "fd3cc813b99926a518dc3aa203f6440e704081ce"
 last_verified_gate: >-
-  Exact promoted base, dispatch, 200/200 native checks, frozen hashes and OpenSpec 3/8 verified.
-  Focused comparator tests observed RED (exit 1, seven failures) before implementation, then GREEN.
-  Eleven offline controls pass on Node 24.24.0, including all four localized mutations, bar, timing,
-  incomplete/malformed evidence, capture completion/identity, partial divergence and CLI exits.
+  Fresh native replay attempt 1 PASS; exact original source and separate controller,
+  200/200 combined native tests, 144/144 Common and 56/56 Library separately, desktop,
+  ownership, isolation, original fixture and complete capture plus comparison PASS.
+  Actual 81-record evidence matches all approved records except permitted quiet duration
+  and sample count (4617 ms / 38 versus 4616 / 37). All 11 offline controls passed
+  locally and on the same hosted runner; actual emitted diagnoses retained.
 next_action: >-
-  Locate the temporary native replay workflow for this controller commit and inspect its actual run.
-  Verify fresh pinned build/tests, actual desktop and capture, frozen comparison and all asset hashes.
-  Preserve partial and discrepant records, repair in scope and requalify if necessary.
-  Remove temporary workflow before final PR, document evidence, check only 2.2 after qualification.
-dispatch_identity: Resolve the commit adding this work order from Git history. Verify its parent and remote checks.
+  Review actual replay, frozen reference, required mutations, diagnostics, tested asset
+  identity and scope. Read back final candidate and branch and synthetic merge CI
+  checkout/job/attempt outcomes in the live non-draft PR body before promotion.
+  Independent review and owner promotion approval are subsequent gates.
+dispatch_identity: Resolve the commit adding this work order from Git history. Actual dispatch 0767d6a4c6888bdbf3380f71da7c7333222f546d, tree 99642e61cc3e3cfb44f0f813e660b70ab79e9834.
 evidence:
   promoted_master: https://github.com/arthurtspears/rainmeter/actions/runs/53224941378
+  dispatch_ci: https://github.com/arthurtspears/rainmeter/actions/runs/53225361107
   reference: Tests/NativeBaseline/reference.json
   native_commit: "638f0309b20c44c1117e9646c9e60d75627cfcb4"
-  controller_commit: null
-  controller_tree: null
-  qualification_attempts: []
-  tested_inputs: All three frozen SHA-256 verified against issued order; local Node controls passed.
-  replay_result: null
-  mutation_diagnostics: Tests/NativeBaseline/compare-replay.test.mjs and replay-evidence.test.mjs; local 11/11 PASS.
-  reproduction_record: null
-  candidate_pr: null
+  native_tree: "63dfd7ea0af39a13e6444c96f50c832eabe5e1bb"
+  controller_commit: "63fec76610c17399c6df10f46e5bb25f90a5d5dc"
+  controller_tree: "56c622149a795483cbe0773658f9060b63c0829c"
+  qualification_attempts:
+    - run: https://github.com/arthurtspears/rainmeter/actions/runs/53268156900
+      job: https://github.com/arthurtspears/rainmeter/actions/runs/53268156900/job/164962305749
+      attempt: 1
+      result: PASS
+      inherited_ci: https://github.com/arthurtspears/rainmeter/actions/runs/53268156837/job/164962305434
+      scope: Fresh pinned Release x64, dependencies, native tests, hosted desktop, all offline controls, actual capture and comparison.
+  tested_inputs: Tests/NativeBaseline/replay-result.json (all 11 hashes verified against tested controller and current candidate, including 3 frozen inputs).
+  replay_result: Tests/NativeBaseline/replay-result.json
+  mutation_diagnostics: Tests/NativeBaseline/replay-result.json (offlineControls.diagnostics and same comparator assertions)
+  reproduction_record: Docs/ScheduledUpdateReplay.md
+  candidate_pr: Live non-draft fork PR for this branch; exact checkout checks and candidate identity in PR body.
   publication: Bind final candidate identities and final push and PR checks in the live PR body.
-# Replace each pending entry with its result and bounded evidence or reason.
 acceptance:
-  fresh_replay: {result: NOT RUN, reason: Pending Specialist execution}
-  ordered_trace: {result: NOT RUN, reason: Pending Specialist execution}
-  visual_and_timing: {result: NOT RUN, reason: Pending Specialist execution}
-  diagnostics: {result: NOT RUN, reason: Pending Specialist execution}
-  controls: {result: PASS, evidence: Local 11/11 on Node 24.24.0; hosted confirmation pending.}
-  reproduction: {result: NOT RUN, reason: Pending Specialist execution}
+  fresh_replay: {result: PASS, evidence: "Attempt 1 fresh reference build and 200/200 native tests, active disposable console, staged/loaded hashes, actual settings and capture completed with child exit zero."}
+  ordered_trace: {result: PASS, evidence: "81 actual records, 61 callbacks, 14 visuals; all fields match besides accepted timing differences. No sorting, deletion, regeneration or realignment."}
+  visual_and_timing: {result: PASS, evidence: "Actual green/yellow widths and visual action counts exactly matched in all 14 checkpoints; 96 DPI, 1024x768, removal close boundary 78, quiet 4617 ms / 38 actual polls with process alive and zero callbacks."}
+  diagnostics: {result: PASS, evidence: "Machine-readable first diagnostic, observed divergence vs invalid evidence and child failure; partial visual divergence retained, CLI exit 0/1/2 proven."}
+  controls: {result: PASS, evidence: "11/11 local Node 24.24.0 and hosted Node 22.24.0; independent copies with corrected seq/boundary references, 4 required localized mutations, wrong bar, valid timing tolerance and incomplete guard checks."}
+  reproduction: {result: PASS, evidence: "Procedure, exact controller, run, tested assets and fresh hashes, actual records and diagnostic evidence in replay report and JSON; original observer unchanged."}
 checks:
-  frozen_inputs: {result: PASS, evidence: All three SHA-256 matched order, reference and fixture unchanged.}
-  native_and_desktop: {result: NOT RUN, reason: Pending fresh qualification}
-  missing: {result: PASS, evidence: Local diagnostic assertion passed on Node 24.24.0; repeat on hosted Windows pending.}
-  reordered: {result: PASS, evidence: Local diagnostic assertion passed on Node 24.24.0; repeat on hosted Windows pending.}
-  visible_counter: {result: PASS, evidence: Local diagnostic assertion passed on Node 24.24.0; repeat on hosted Windows pending.}
-  late_callback: {result: PASS, evidence: Local diagnostic assertion passed on Node 24.24.0; repeat on hosted Windows pending.}
-  scope_and_diff: {result: NOT RUN, reason: Pending implementation}
-  openspec_change_strict: {result: NOT RUN, reason: Pending implementation}
-  openspec_all_strict: {result: NOT RUN, reason: Pending implementation}
-  specialist_self_review: {result: NOT RUN, reason: Pending implementation}
-review_findings: []
+  frozen_inputs: {result: PASS, evidence: "Actual SHA-256 of all 3 frozen inputs match issued order and promoted bytes, unchanged original observer and C# probe."}
+  native_and_desktop: {result: PASS, evidence: "Run 53268156900 job 164962305749 attempt 1: 5 dependency scans, 200/200 combined and separate 144/56; parser and C# compile; 3 actual console/profile gates, complete capture and cleanup."}
+  missing: {result: PASS, evidence: "MISSING_EVENT at position 9 tick 2: expected Bar.update, observed absent, next Skin.update."}
+  reordered: {result: PASS, evidence: "REORDERED_EVENT at position 17 tick 4: expected Fast.update, observed Fast.change."}
+  visible_counter: {result: PASS, evidence: "FIELD_MISMATCH at position 11 tick 2 boundary 10: counterPixels 32 vs 16, with correct bar and callbacks."}
+  late_callback: {result: PASS, evidence: "EXTRA_EVENT at position 80 tick 14 after removal 79: unexpected Skin.update despite zero quiet summary."}
+  scope_and_diff: {result: PASS, evidence: "Issued order and prior receipts preserved, exact frozen/qualified asset hashes, full candidate path/diff, ASCII/LF, YAML, JSON, relative links, only 2.2 newly checked, no temporary workflow or raw artifacts."}
+  openspec_change_strict: {result: PASS, evidence: "Pinned OpenSpec 1.14.1 strict no-interactive active change validation."}
+  openspec_all_strict: {result: PASS, evidence: "Pinned OpenSpec 1.14.1 strict no-interactive all validation; 4/8."}
+  specialist_self_review: {result: PASS, evidence: "Comparator and capture gate separated, all controls executed, observed reference replay independently read back and verified, no changed production or original observer. Final CI and feedback readback required in PR."}
+review_findings:
+  - Initial focused RED observed exit 1, seven assertions failed with placeholder comparison; implemented and reran 7/7 PASS.
+  - Local test-only cleanup defect (rmSync empty directory) repaired with rmdirSync; complete suite 11/11 PASS locally and on hosted Windows.
+  - Actual emitted records compared against frozen reference independently; only durationMs and samples differ at position 80, as allowed.
+  - All 11 tested asset bytes unchanged at final candidate; original fixture, reference, inputs and observer preserved.
+  - Specialist self-review only. Independent Administrator review remains pending.
 unexpected_observations: []
 risks:
-  - Offline records alone cannot qualify a replay; child completion, isolation and identity must pass.
-  - One local test cleanup attempted to remove an empty directory with rmSync; repaired to rmdirSync and rerun 11/11.
+  - One authored workload, 96 DPI primary display, two sampled visible rows, software rendering setting verified but not independent GPU telemetry.
+  - Bounded named path/key monitoring, semantic rather than bytewise settings comparison. Raw outputs remain disposable runner-local.
+  - Offline comparison does not prove live capture; complete child exit, identity, desktop and lifecycle evidence required. No timing or speedup claim.
 blockers: []
-outstanding_cleanup:
-  - Remove .github/workflows/native-baseline-2-2.yml before final PR.
+outstanding_cleanup: []
 owner_decision: null
