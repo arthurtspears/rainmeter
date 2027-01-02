@@ -1,0 +1,58 @@
+order_id: rainmeasure-s2-2-2
+work_order: openspec/changes/establish-native-performance-baseline/work-orders/2.2/work-order.yaml
+repository: arthurtspears/rainmeter
+branch: work/native-baseline-2-2/specialist
+change: establish-native-performance-baseline
+task: "2.2"
+from: Administrator
+to: Specialist
+state: READY_FOR_SPECIALIST
+phase: dispatch
+next_owner: Specialist
+base_commit: "a353f4802679cdf16b724cad877fa6101b47225f"
+base_tree: "fd3cc813b99926a518dc3aa203f6440e704081ce"
+last_verified_gate: >-
+  PR 4 promoted and verified on master. Native CI passed 200/200 and both strict OpenSpec checks passed.
+  The active change is at 3/8. Administrator Architect assessment is in the issued order.
+next_action: >-
+  Recover live branch history, task records, PR and CI. Verify the frozen inputs and begin the first
+  unfinished Task 2.2 gate. Update this record in place at material checkpoints.
+dispatch_identity: Resolve the commit adding this work order from Git history. Verify its parent and remote checks.
+evidence:
+  promoted_master: https://github.com/arthurtspears/rainmeter/actions/runs/53224941378
+  reference: Tests/NativeBaseline/reference.json
+  native_commit: "638f0309b20c44c1117e9646c9e60d75627cfcb4"
+  controller_commit: null
+  controller_tree: null
+  qualification_attempts: []
+  tested_inputs: null
+  replay_result: null
+  mutation_diagnostics: null
+  reproduction_record: null
+  candidate_pr: null
+  publication: Bind final candidate identities and final push and PR checks in the live PR body.
+# Replace each pending entry with its result and bounded evidence or reason.
+acceptance:
+  fresh_replay: {result: NOT RUN, reason: Pending Specialist execution}
+  ordered_trace: {result: NOT RUN, reason: Pending Specialist execution}
+  visual_and_timing: {result: NOT RUN, reason: Pending Specialist execution}
+  diagnostics: {result: NOT RUN, reason: Pending Specialist execution}
+  controls: {result: NOT RUN, reason: Pending Specialist execution}
+  reproduction: {result: NOT RUN, reason: Pending Specialist execution}
+checks:
+  frozen_inputs: {result: NOT RUN, reason: Pending replay preflight}
+  native_and_desktop: {result: NOT RUN, reason: Pending fresh qualification}
+  missing: {result: NOT RUN, reason: Pending mutation test}
+  reordered: {result: NOT RUN, reason: Pending mutation test}
+  visible_counter: {result: NOT RUN, reason: Pending mutation test}
+  late_callback: {result: NOT RUN, reason: Pending mutation test}
+  scope_and_diff: {result: NOT RUN, reason: Pending implementation}
+  openspec_change_strict: {result: NOT RUN, reason: Pending implementation}
+  openspec_all_strict: {result: NOT RUN, reason: Pending implementation}
+  specialist_self_review: {result: NOT RUN, reason: Pending implementation}
+review_findings: []
+unexpected_observations: []
+risks: []
+blockers: []
+outstanding_cleanup: []
+owner_decision: null
