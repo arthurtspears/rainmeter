@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync, rmdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { readFrozenReference, exitCode, compareRecords } from './compare-replay.mjs';
 import { assessCapture } from './replay-evidence.mjs';
+import { DuplicateJsonProperty, parseUniqueJson } from './strict-json.mjs';
 
 const { reference, hashes } = readFrozenReference();
 const copy = () => structuredClone(reference.records);
@@ -76,23 +77,136 @@ test('malformed marker, bad sequence, broken boundary, short quiet and zero samp
         assert.equal(result.diagnostic.field, field);
     }
 });
-test('offline CLI actual exits 0, 1 and 2; does not rewrite frozen inputs', () => {
+function withOfflineRun(check) {
     const scratch = mkdtempSync(join(tmpdir(), 'rm22-controls-'));
+    const path = join(scratch, 'records.json');
     try {
-        const path = join(scratch, 'records.json');
-        const run = records => {
-            writeFileSync(path, JSON.stringify(records));
-            return spawnSync(process.execPath, [fileURLToPath(new URL('./compare-replay.mjs', import.meta.url)), path], { encoding: 'utf8' });
-        };
-        const records = copy();
-        assert.equal(run(records).status, 0);
-        records[10].barPixels = 42;
-        assert.equal(run(records).status, 1);
-        assert.equal(run(records.slice(0, 1)).status, 2);
-        assert.deepEqual(readFrozenReference().hashes, hashes);
+        return check(text => {
+            writeFileSync(path, text);
+            const child = spawnSync(process.execPath,
+                [fileURLToPath(new URL('./compare-replay.mjs', import.meta.url)), path],
+                { encoding: 'utf8' });
+            assert.equal(child.error, undefined);
+            assert.equal(child.stderr, '');
+            return { exit: child.status, result: JSON.parse(child.stdout) };
+        });
     } finally {
-        // Only the file we created, then its unique empty directory.
-        rmSync(join(scratch, 'records.json'), { force: true });
+        rmSync(path, { force: true });
         rmdirSync(scratch);
     }
+}
+
+test('offline CLI actual exits 0, 1 and 2; does not rewrite frozen inputs', () => {
+    withOfflineRun(run => {
+        const records = copy();
+        assert.equal(run(JSON.stringify(records)).exit, 0);
+        records[10].barPixels = 42;
+        assert.equal(run(JSON.stringify(records)).exit, 1);
+        assert.equal(run(JSON.stringify(records.slice(0, 1))).exit, 2);
+        assert.deepEqual(readFrozenReference().hashes, hashes);
+    });
+});
+
+// Administrator reproduced this on the actual approved Task 2.2 stream,
+// not a generated reference. Insert raw text, never serialize a duplicate
+// object (which would erase the very defect under test).
+const previousReplay = JSON.parse(readFileSync(new URL('./replay-result.json', import.meta.url), 'utf8')).records;
+const rawReplay = JSON.stringify(previousReplay);
+assert.equal(previousReplay[6].kind, 'visual');
+assert.equal(previousReplay[6].barPixels, 40);
+const firstBar = '"barPixels":40';
+
+function reportControl(name, observed) {
+    console.log('RM22_REPAIR_CONTROL ' + JSON.stringify({ name, ...observed }));
+}
+function assertDuplicate(name, raw, position) {
+    withOfflineRun(run => {
+        const observed = run(raw);
+        reportControl(name, observed);
+        assert.equal(observed.exit, 2);
+        assert.equal(observed.result.status, 'INVALID_EVIDENCE');
+        assert.equal(observed.result.diagnostic.code, 'DUPLICATE_JSON_PROPERTY');
+        assert.equal(observed.result.diagnostic.actualPosition, position);
+    });
+}
+test('offline CLI rejects conflicting repeated property at first visual', () => {
+    assertDuplicate('literal-conflict', rawReplay.replace(firstBar, '"barPixels":150,"barPixels":40'), 7);
+});
+test('offline CLI rejects conflicting escaped alias at first visual', () => {
+    assertDuplicate('escaped-conflict', rawReplay.replace(firstBar, String.raw`"barPixels":150,"barPixe\u006cs":40`), 7);
+});
+test('offline CLI rejects identical repeated property in later record', () => {
+    const fragment = '"samples":' + previousReplay[79].samples;
+    assertDuplicate('identical-late', rawReplay.replace(fragment, fragment + ',' + fragment), 80);
+});
+test('offline CLI accepts distinct records and unique escaped names; preserves actual divergence', () => {
+    withOfflineRun(run => {
+        const valid = run(rawReplay.replace(firstBar, String.raw`"barPixe\u006cs":40`));
+        reportControl('unique-escaped', valid);
+        assert.equal(valid.exit, 0);
+        assert.equal(valid.result.counts.records, 81);
+        const different = run(rawReplay.replace(firstBar, '"barPixels":150'));
+        reportControl('unmasked-divergence', different);
+        assert.equal(different.exit, 1);
+        assert.equal(different.result.diagnostic.field, 'barPixels');
+        assert.equal(different.result.diagnostic.actualPosition, 7);
+        const malformed = run(rawReplay.slice(0, -1));
+        reportControl('malformed-syntax', malformed);
+        assert.equal(malformed.exit, 2);
+        assert.equal(malformed.result.status, 'INVALID_EVIDENCE');
+    });
+});
+test('offline invalid duplicate preserves earlier valid behavioral discrepancy', () => {
+    const fragment = '"samples":' + previousReplay[79].samples;
+    const raw = rawReplay.replace(firstBar, '"barPixels":150')
+        .replace(fragment, fragment + ',' + fragment);
+    withOfflineRun(run => {
+        const observed = run(raw);
+        reportControl('offline-earlier-divergence', observed);
+        assert.equal(observed.exit, 2);
+        assert.equal(observed.result.status, 'INVALID_EVIDENCE');
+        assert.deepEqual(observed.result.diagnostic, { code: 'DUPLICATE_JSON_PROPERTY', actualPosition: 80 });
+        assert.equal(observed.result.earlierDivergence.code, 'FIELD_MISMATCH');
+        assert.equal(observed.result.earlierDivergence.actualPosition, 7);
+        assert.equal(observed.result.earlierDivergence.field, 'barPixels');
+        assert.equal(observed.result.earlierDivergence.observed, 150);
+    });
+});
+test('unique JSON decoding respects object scope, escaped delimiters and private names', () => {
+    const valid = String.raw`[{"k":{"k":1},"s":"a\\\"}]:b"},{"k":2}]`;
+    assert.deepEqual(parseUniqueJson(valid), JSON.parse(valid));
+    const nested = String.raw`[{"k":1},{"k":{"private-name":1,"private-\u006eame":2}}]`;
+    assert.throws(() => parseUniqueJson(nested), error =>
+        error instanceof DuplicateJsonProperty && error.actualPosition === 2 &&
+        !error.message.includes('private-name'));
+    withOfflineRun(run => {
+        const observed = run(nested);
+        assert.equal(observed.exit, 2);
+        assert.deepEqual(observed.result, {
+            status: 'INVALID_EVIDENCE', diagnostic: { code: 'DUPLICATE_JSON_PROPERTY', actualPosition: 2 },
+        });
+        reportControl('private-nested-duplicate', observed);
+    });
+    assert.throws(() => parseUniqueJson('[{"k":1,}]'), SyntaxError);
+});
+test('live capture rejects escaped duplicate and retains earlier valid divergence on later malformed marker', () => {
+    const original = protocol(copy());
+    const alias = original.replace(firstBar, String.raw`"barPixels":150,"barPixe\u006cs":40`);
+    const bad = assess(alias);
+    assert.equal(bad.result.status, 'INVALID_EVIDENCE');
+    assert.equal(bad.result.capture.status, 'FAIL');
+    assert.equal(bad.result.diagnostic.code, 'MALFORMED_MARKER');
+    assert.equal(bad.result.diagnostic.actualPosition, 7);
+    assert.equal(bad.records.length, 6);
+    reportControl('live-escaped-conflict', { exit: exitCode(bad.result), result: bad.result });
+
+    const records = copy();
+    records[6].barPixels = 150;
+    const later = '"samples":' + records[79].samples;
+    const partial = assess(protocol(records).replace(later, later + ',' + later));
+    assert.equal(partial.result.status, 'DIVERGENCE');
+    assert.equal(partial.result.diagnostic.actualPosition, 7);
+    assert.equal(partial.result.capture.status, 'FAIL');
+    assert.equal(partial.result.capture.parseFailureAt, 80);
+    reportControl('live-earlier-divergence', { exit: exitCode(partial.result), result: partial.result });
 });

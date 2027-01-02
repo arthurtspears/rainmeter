@@ -6,23 +6,21 @@ change: establish-native-performance-baseline
 task: "2.2"
 from: Specialist
 to: Administrator
-state: READY_FOR_ADMINISTRATOR_REVIEW
-phase: candidate_publication
-next_owner: Administrator
+state: IN_PROGRESS
+phase: repair_01_qualification
+next_owner: Specialist
 base_commit: "a353f4802679cdf16b724cad877fa6101b47225f"
 base_tree: "fd3cc813b99926a518dc3aa203f6440e704081ce"
 last_verified_gate: >-
-  Fresh native replay attempt 1 PASS; exact original source and separate controller,
-  200/200 combined native tests, 144/144 Common and 56/56 Library separately, desktop,
-  ownership, isolation, original fixture and complete capture plus comparison PASS.
-  Actual 81-record evidence matches all approved records except permitted quiet duration
-  and sample count (4617 ms / 38 versus 4616 / 37). All 11 offline controls passed
-  locally and on the same hosted runner; actual emitted diagnoses retained.
+  Repair 01 RED reproduced both Administrator false passes and an identical late
+  duplicate (13/16 passed, 3 failed); GREEN 18/18 local Node 24.24.0. Original
+  live observation evidence remains valid at its original controller only.
 next_action: >-
-  Review actual replay, frozen reference, required mutations, diagnostics, tested asset
-  identity and scope. Read back final candidate and branch and synthetic merge CI
-  checkout/job/attempt outcomes in the live non-draft PR body before promotion.
-  Independent review and owner promotion approval are subsequent gates.
+  Publish this checkpoint and qualify the repaired controller on a fresh hosted
+  Windows desktop using the recovered temporary workflow. Inspect actual log
+  records, controls, identity and tested hashes; remove the workflow, preserve
+  original evidence, publish the repaired candidate, then verify final branch
+  and PR checkouts and review feedback.
 dispatch_identity: Resolve the commit adding this work order from Git history. Actual dispatch 0767d6a4c6888bdbf3380f71da7c7333222f546d, tree 99642e61cc3e3cfb44f0f813e660b70ab79e9834.
 evidence:
   promoted_master: https://github.com/arthurtspears/rainmeter/actions/runs/53224941378
@@ -39,20 +37,20 @@ evidence:
       result: PASS
       inherited_ci: https://github.com/arthurtspears/rainmeter/actions/runs/53268156837/job/164962305434
       scope: Fresh pinned Release x64, dependencies, native tests, hosted desktop, all offline controls, actual capture and comparison.
-  tested_inputs: Tests/NativeBaseline/replay-result.json (all 11 hashes verified against tested controller and current candidate, including 3 frozen inputs).
+  tested_inputs: Tests/NativeBaseline/replay-result.json (all 11 hashes verified at the original reviewed candidate, including 3 frozen inputs).
   replay_result: Tests/NativeBaseline/replay-result.json
   mutation_diagnostics: Tests/NativeBaseline/replay-result.json (offlineControls.diagnostics and same comparator assertions)
   reproduction_record: Docs/ScheduledUpdateReplay.md
   candidate_pr: Live non-draft fork PR for this branch; exact checkout checks and candidate identity in PR body.
   publication: Bind final candidate identities and final push and PR checks in the live PR body.
-acceptance:
+original_candidate_acceptance:
   fresh_replay: {result: PASS, evidence: "Attempt 1 fresh reference build and 200/200 native tests, active disposable console, staged/loaded hashes, actual settings and capture completed with child exit zero."}
   ordered_trace: {result: PASS, evidence: "81 actual records, 61 callbacks, 14 visuals; all fields match besides accepted timing differences. No sorting, deletion, regeneration or realignment."}
   visual_and_timing: {result: PASS, evidence: "Actual green/yellow widths and visual action counts exactly matched in all 14 checkpoints; 96 DPI, 1024x768, removal close boundary 78, quiet 4617 ms / 38 actual polls with process alive and zero callbacks."}
   diagnostics: {result: PASS, evidence: "Machine-readable first diagnostic, observed divergence vs invalid evidence and child failure; partial visual divergence retained, CLI exit 0/1/2 proven."}
   controls: {result: PASS, evidence: "11/11 local Node 24.24.0 and hosted Node 22.24.0; independent copies with corrected seq/boundary references, 4 required localized mutations, wrong bar, valid timing tolerance and incomplete guard checks."}
   reproduction: {result: PASS, evidence: "Procedure, exact controller, run, tested assets and fresh hashes, actual records and diagnostic evidence in replay report and JSON; original observer unchanged."}
-checks:
+original_candidate_checks:
   frozen_inputs: {result: PASS, evidence: "Actual SHA-256 of all 3 frozen inputs match issued order and promoted bytes, unchanged original observer and C# probe."}
   native_and_desktop: {result: PASS, evidence: "Run 53268156900 job 164962305749 attempt 1: 5 dependency scans, 200/200 combined and separate 144/56; parser and C# compile; 3 actual console/profile gates, complete capture and cleanup."}
   missing: {result: PASS, evidence: "MISSING_EVENT at position 9 tick 2: expected Bar.update, observed absent, next Skin.update."}
@@ -68,12 +66,23 @@ review_findings:
   - Local test-only cleanup defect (rmSync empty directory) repaired with rmdirSync; complete suite 11/11 PASS locally and on hosted Windows.
   - Actual emitted records compared against frozen reference independently; only durationMs and samples differ at position 80, as allowed.
   - All 11 tested asset bytes unchanged at final candidate; original fixture, reference, inputs and observer preserved.
-  - Specialist self-review only. Independent Administrator review remains pending.
+  - Administrator reviewed candidate 07bd167e6ec92e2c8a75bc10705f5e10130bd6b3; live evidence independently verified, offline duplicate-key false PASS blocks promotion.
+  - Repair 01 local RED and GREEN completed; renewed qualification pending.
 unexpected_observations: []
 risks:
   - One authored workload, 96 DPI primary display, two sampled visible rows, software rendering setting verified but not independent GPU telemetry.
   - Bounded named path/key monitoring, semantic rather than bytewise settings comparison. Raw outputs remain disposable runner-local.
   - Offline comparison does not prove live capture; complete child exit, identity, desktop and lifecycle evidence required. No timing or speedup claim.
 blockers: []
-outstanding_cleanup: []
+outstanding_cleanup:
+  - Remove the temporary repair qualification workflow before final publication.
 owner_decision: null
+repair_01:
+  order: openspec/changes/establish-native-performance-baseline/work-orders/2.2/repair-01.yaml
+  dispatch_commit: "cebd0a7f4a6904e81b5fc208177f2814817280b6"
+  reviewed_candidate: "07bd167e6ec92e2c8a75bc10705f5e10130bd6b3"
+  reviewed_tree: "e371507533d6e48228e114cf8daedebf0fd2cbe4"
+  red: {result: FAIL_AS_EXPECTED, node: "24.24.0", exit: 1, tests: 16, passed: 13, failed: 3, observation: "Literal and escaped conflict at 7 and identical duplicate at 80 each falsely returned PASS/0."}
+  green: {result: PASS, node: "24.24.0", exit: 0, tests: 18, passed: 18, failed: 0, observation: "All original tests plus per-object uniqueness, decoded aliases, private nested keys, mixed invalid/divergence, legitimate escaped names and live marker tests."}
+  qualification: {result: PENDING, scope: "Fresh original native build and replay, all controls, tested hashes, final checkout CI and feedback."}
+  publication: {result: PENDING, pr: "https://github.com/arthurtspears/rainmeter/pull/5"}

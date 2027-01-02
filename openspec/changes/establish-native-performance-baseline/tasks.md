@@ -8,7 +8,7 @@
 ## 2. Characterize a scheduled update
 
 - [x] 2.1 Add a minimal authored skin and deterministic input sequence with two dividers, a bar and an action counter. Run the original engine, review the ordered events and visual checkpoints for startup, stable and changing inputs, refresh and unload, and document the reference fixture.
-- [x] 2.2 Automate replay and compare to the reviewed trace. Verify a repeated reference run passes and a deleted or reordered event, wrong visible counter and unexpected post-unload event each produce a localized mismatch.
+- [ ] 2.2 Automate replay and compare to the reviewed trace. Verify a repeated reference run passes and a deleted or reordered event, wrong visible counter and unexpected post-unload event each produce a localized mismatch.
 - [ ] 2.3 Exercise ambiguous instance routing, timeout and incomplete cleanup. Verify that the driver refuses unsafe commands, reports the phase and any leftovers, preserves unrelated files and sessions, and excludes incomplete runs. Document recovery.
 
 ## 3. Establish the cost comparison

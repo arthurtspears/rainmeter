@@ -2,6 +2,7 @@
 // Raw stdout/stderr remain local. Only validated records, known gate names and
 // bounded diagnostics are exposed. A failed child cannot qualify a replay.
 import { compareRecords, recordProblem } from './compare-replay.mjs';
+import { parseUniqueJson } from './strict-json.mjs';
 
 const markers = [
     'Owned handle, creation time, PID, session, image and loaded DLL verified; actual startup paths and English language match staged configuration.',
@@ -25,12 +26,7 @@ function parseRecords(lines) {
             if (!line.startsWith('RM21_RECORD ') || records.length >= 320 || line.length > 2048)
                 throw new Error('Invalid record marker.');
             const json = line.slice('RM21_RECORD '.length);
-            const record = JSON.parse(json);
-            // This is a flat protocol: reject duplicate names (including
-            // escaped aliases), not merely the last value chosen by JSON.parse.
-            const keys = [...json.matchAll(/("(?:[^"\\]|\\.)*")\s*:/g)].map(m => JSON.parse(m[1]));
-            if (new Set(keys).size !== keys.length) throw new Error('Duplicate field.');
-            records.push(record);
+            records.push(parseUniqueJson(json));
         } catch {
             return { records, parseFailureAt: records.length + 1 };
         }

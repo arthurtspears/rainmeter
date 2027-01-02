@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { DuplicateJsonProperty, parseUniqueJson } from './strict-json.mjs';
 
 const frozen = {
     'reference.json': '4dda93b20813942935665d71c22eaef5241d9f2a3a7cffdc744bc1578c9e9e52',
@@ -163,6 +164,29 @@ export function compareRecords(reference, actual) {
     }, quiet: { durationMs: quiet.durationMs, samples: quiet.samples } };
 }
 
+// Invalid offline input is not an observed behavioral comparison. If a
+// complete, valid prefix already proved divergence, retain that diagnostic
+// separately without treating the malformed entire file as valid evidence.
+function compareOfflineText(reference, text) {
+    try {
+        return compareRecords(reference, parseUniqueJson(text));
+    } catch (error) {
+        if (!(error instanceof DuplicateJsonProperty)) throw error;
+        const result = { status: 'INVALID_EVIDENCE', diagnostic: {
+            code: 'DUPLICATE_JSON_PROPERTY', actualPosition: error.actualPosition,
+        } };
+        if (error.prefixEnd !== null) {
+            try {
+                const prefix = compareRecords(reference, parseUniqueJson(text.slice(0, error.prefixEnd) + ']'));
+                if (prefix.status === 'DIVERGENCE') result.earlierDivergence = prefix.diagnostic;
+            } catch {
+                // The prior text was not a complete valid JSON prefix.
+            }
+        }
+        return result;
+    }
+}
+
 export const exitCode = result => ({ PASS: 0, DIVERGENCE: 1, INVALID_EVIDENCE: 2 })[result.status] ?? 2;
 
 // Offline comparison accepts only a supplied array of sanitized records;
@@ -174,7 +198,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
         const { reference } = readFrozenReference();
         const bytes = readFileSync(process.argv[2]);
         if (bytes.length > 1024 * 1024) throw new Error('Record file too large.');
-        result = compareRecords(reference.records, JSON.parse(bytes));
+        result = compareOfflineText(reference.records, bytes.toString('utf8'));
     } catch {
         result = { status: 'INVALID_EVIDENCE', diagnostic: { code: 'INPUT_READ_OR_IDENTITY' } };
     }
