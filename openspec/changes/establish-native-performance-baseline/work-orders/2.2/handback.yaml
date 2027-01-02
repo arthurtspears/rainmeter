@@ -6,17 +6,21 @@ change: establish-native-performance-baseline
 task: "2.2"
 from: Administrator
 to: Specialist
-state: READY_FOR_SPECIALIST
-phase: dispatch
+state: IN_PROGRESS
+phase: fresh_native_qualification
 next_owner: Specialist
 base_commit: "a353f4802679cdf16b724cad877fa6101b47225f"
 base_tree: "fd3cc813b99926a518dc3aa203f6440e704081ce"
 last_verified_gate: >-
-  PR 4 promoted and verified on master. Native CI passed 200/200 and both strict OpenSpec checks passed.
-  The active change is at 3/8. Administrator Architect assessment is in the issued order.
+  Exact promoted base, dispatch, 200/200 native checks, frozen hashes and OpenSpec 3/8 verified.
+  Focused comparator tests observed RED (exit 1, seven failures) before implementation, then GREEN.
+  Eleven offline controls pass on Node 24.24.0, including all four localized mutations, bar, timing,
+  incomplete/malformed evidence, capture completion/identity, partial divergence and CLI exits.
 next_action: >-
-  Recover live branch history, task records, PR and CI. Verify the frozen inputs and begin the first
-  unfinished Task 2.2 gate. Update this record in place at material checkpoints.
+  Locate the temporary native replay workflow for this controller commit and inspect its actual run.
+  Verify fresh pinned build/tests, actual desktop and capture, frozen comparison and all asset hashes.
+  Preserve partial and discrepant records, repair in scope and requalify if necessary.
+  Remove temporary workflow before final PR, document evidence, check only 2.2 after qualification.
 dispatch_identity: Resolve the commit adding this work order from Git history. Verify its parent and remote checks.
 evidence:
   promoted_master: https://github.com/arthurtspears/rainmeter/actions/runs/53224941378
@@ -25,9 +29,9 @@ evidence:
   controller_commit: null
   controller_tree: null
   qualification_attempts: []
-  tested_inputs: null
+  tested_inputs: All three frozen SHA-256 verified against issued order; local Node controls passed.
   replay_result: null
-  mutation_diagnostics: null
+  mutation_diagnostics: Tests/NativeBaseline/compare-replay.test.mjs and replay-evidence.test.mjs; local 11/11 PASS.
   reproduction_record: null
   candidate_pr: null
   publication: Bind final candidate identities and final push and PR checks in the live PR body.
@@ -37,22 +41,25 @@ acceptance:
   ordered_trace: {result: NOT RUN, reason: Pending Specialist execution}
   visual_and_timing: {result: NOT RUN, reason: Pending Specialist execution}
   diagnostics: {result: NOT RUN, reason: Pending Specialist execution}
-  controls: {result: NOT RUN, reason: Pending Specialist execution}
+  controls: {result: PASS, evidence: Local 11/11 on Node 24.24.0; hosted confirmation pending.}
   reproduction: {result: NOT RUN, reason: Pending Specialist execution}
 checks:
-  frozen_inputs: {result: NOT RUN, reason: Pending replay preflight}
+  frozen_inputs: {result: PASS, evidence: All three SHA-256 matched order, reference and fixture unchanged.}
   native_and_desktop: {result: NOT RUN, reason: Pending fresh qualification}
-  missing: {result: NOT RUN, reason: Pending mutation test}
-  reordered: {result: NOT RUN, reason: Pending mutation test}
-  visible_counter: {result: NOT RUN, reason: Pending mutation test}
-  late_callback: {result: NOT RUN, reason: Pending mutation test}
+  missing: {result: PASS, evidence: Local diagnostic assertion passed on Node 24.24.0; repeat on hosted Windows pending.}
+  reordered: {result: PASS, evidence: Local diagnostic assertion passed on Node 24.24.0; repeat on hosted Windows pending.}
+  visible_counter: {result: PASS, evidence: Local diagnostic assertion passed on Node 24.24.0; repeat on hosted Windows pending.}
+  late_callback: {result: PASS, evidence: Local diagnostic assertion passed on Node 24.24.0; repeat on hosted Windows pending.}
   scope_and_diff: {result: NOT RUN, reason: Pending implementation}
   openspec_change_strict: {result: NOT RUN, reason: Pending implementation}
   openspec_all_strict: {result: NOT RUN, reason: Pending implementation}
   specialist_self_review: {result: NOT RUN, reason: Pending implementation}
 review_findings: []
 unexpected_observations: []
-risks: []
+risks:
+  - Offline records alone cannot qualify a replay; child completion, isolation and identity must pass.
+  - One local test cleanup attempted to remove an empty directory with rmSync; repaired to rmdirSync and rerun 11/11.
 blockers: []
-outstanding_cleanup: []
+outstanding_cleanup:
+  - Remove .github/workflows/native-baseline-2-2.yml before final PR.
 owner_decision: null
