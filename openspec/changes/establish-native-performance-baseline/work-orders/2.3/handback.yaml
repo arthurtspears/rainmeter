@@ -1,0 +1,56 @@
+order_id: rainmeasure-s2-2-3
+work_order: openspec/changes/establish-native-performance-baseline/work-orders/2.3/work-order.yaml
+repository: arthurtspears/rainmeter
+branch: work/native-baseline-2-3/specialist
+change: establish-native-performance-baseline
+task: "2.3"
+from: Administrator
+to: Specialist
+state: READY_FOR_SPECIALIST
+phase: dispatch
+next_owner: Specialist
+base_commit: "5343e061eada8216ecafc41210135dbee379c6ae"
+base_tree: "70a1a553fc1c9aa2a00948641c026dc6da019196"
+last_verified_gate: >-
+  Administrator verified promoted PR 5, master CI 200/200, offline replay controls 18/18,
+  strict OpenSpec validation and 4/8 complete. Architect assessment is in the issued order.
+next_action: >-
+  Recover the current branch, task, PR and CI. Verify dispatch ancestry and frozen inputs.
+  Start the first unfinished driver isolation test. Update this receipt at recovery boundaries.
+dispatch_identity: Resolve the commit adding this order from Git history and verify its parent and push checks.
+evidence:
+  promoted_master: https://github.com/arthurtspears/rainmeter/actions/runs/53279580124
+  native_commit: "638f0309b20c44c1117e9646c9e60d75627cfcb4"
+  controller_commit: null
+  controller_tree: null
+  qualification_attempts: []
+  fault_results: []
+  sentinel_observations: []
+  tested_inputs: null
+  clean_replay: null
+  recovery_procedure: null
+  candidate_pr: null
+  publication: Bind final receipt, candidate, push and PR evidence in the live PR body.
+acceptance:
+  ambiguous_routing: {result: NOT RUN, reason: Pending Specialist qualification}
+  timeout: {result: NOT RUN, reason: Pending Specialist qualification}
+  incomplete_cleanup: {result: NOT RUN, reason: Pending Specialist qualification}
+  preservation: {result: NOT RUN, reason: Pending Specialist qualification}
+  exclusion: {result: NOT RUN, reason: Pending Specialist qualification}
+  recovery: {result: NOT RUN, reason: Pending Specialist qualification}
+checks:
+  frozen_inputs: {result: NOT RUN, reason: Pending Specialist qualification}
+  test_first: {result: NOT RUN, reason: Pending Specialist qualification}
+  native_build_and_desktop: {result: NOT RUN, reason: Pending Specialist qualification}
+  replay_regression: {result: NOT RUN, reason: Pending Specialist qualification}
+  fault_controls: {result: NOT RUN, reason: Pending Specialist qualification}
+  scope_and_diff: {result: NOT RUN, reason: Pending Specialist qualification}
+  openspec_change_strict: {result: NOT RUN, reason: Pending Specialist qualification}
+  openspec_all_strict: {result: NOT RUN, reason: Pending Specialist qualification}
+  specialist_self_review: {result: NOT RUN, reason: Pending Specialist qualification}
+review_findings: []
+unexpected_observations: []
+risks: []
+blockers: []
+outstanding_cleanup: []
+owner_decision: null

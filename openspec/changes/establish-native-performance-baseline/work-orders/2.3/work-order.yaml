@@ -1,0 +1,179 @@
+id: rainmeasure-s2-2-3
+title: Qualify driver isolation, timeout handling and recovery
+project: RainMeasure
+phase: S2
+repository: arthurtspears/rainmeter
+branch: work/native-baseline-2-3/specialist
+target: master
+change: establish-native-performance-baseline
+task: "2.3"
+task_record: openspec/changes/establish-native-performance-baseline/tasks.md
+handback: openspec/changes/establish-native-performance-baseline/work-orders/2.3/handback.yaml
+objective: >-
+  Prove that the external driver refuses ambiguous routing, bounds a stalled run, reports incomplete
+  cleanup, preserves unrelated files and sessions and excludes incomplete results. Document recovery.
+  Deliver the last S2 slice only.
+
+handoff:
+  from: Administrator
+  to: Specialist
+  status_at_issue: READY_FOR_SPECIALIST
+  execution: >-
+    Execute or resume on dispatch immediately. Handle Orchestrator and Worker responsibilities yourself.
+    Own investigation, test-first implementation, failure exercises, qualification, repair, self-review
+    and publication. Continue through the return gate. Do not delegate or stop at acknowledgment or CI submission.
+  first_action: >-
+    Read AGENTS.md and the live handback. Verify remote, branch, dispatch ancestry, working state, open PRs,
+    current planning and run attempts. Report the first verified finding and continue from the latest durable
+    checkpoint. Recover existing effects before retrying. If already delivered, check for review findings.
+  independent_review_and_graduation: Administrator
+  promotion_approval: Repository owner
+  base:
+    commit: "5343e061eada8216ecafc41210135dbee379c6ae"
+    tree: "70a1a553fc1c9aa2a00948641c026dc6da019196"
+    pr: https://github.com/arthurtspears/rainmeter/pull/5
+    run: https://github.com/arthurtspears/rainmeter/actions/runs/53279580124
+    verification: >-
+      Tasks 1.1 through 2.2 promoted including repair 01 and planning PR 6. Master passed 200/200
+      native tests, 18/18 local replay controls and both strict OpenSpec checks. Active at 4/8.
+    drift: >-
+      Reconcile compatible master advances on the owned branch and recheck the combined result.
+      Hold conflicting changes or ownership for review. Keep frozen inputs fixed.
+  dependencies:
+    build: Docs/NativeBaseline.md
+    isolation: Docs/DisposableDesktop.md
+    fixture: Docs/ScheduledUpdateBaseline.md
+    replay: Docs/ScheduledUpdateReplay.md
+    receipt: openspec/changes/establish-native-performance-baseline/work-orders/2.2/handback.yaml
+    controller_commit: "97ec8eb51d61e3f47ac769a557e1b5ec7a29d607"
+    controller_tree: "97a0de1f3422fd659cc81f0ad88313a2b4581461"
+    workflow_at_controller: .github/workflows/native-baseline-2-2-repair-01.yml
+    replay_run: https://github.com/arthurtspears/rainmeter/actions/runs/53275792479/job/164986778491
+  native_source:
+    commit: "638f0309b20c44c1117e9646c9e60d75627cfcb4"
+    tree: "63dfd7ea0af39a13e6444c96f50c832eabe5e1bb"
+  frozen_sha256:
+    Tests/NativeBaseline/reference.json: "4dda93b20813942935665d71c22eaef5241d9f2a3a7cffdc744bc1578c9e9e52"
+    Tests/NativeBaseline/Fixture/Scheduled.ini: "c81477f6bed76c39ec7df93d70460586f7cfac19fa643596a9ff569906ec0325"
+    Tests/NativeBaseline/inputs.json: "6c90ee2db5d386454816bc44a219212ca8a57bc2a5d0196bd123fc5785a74fa6"
+
+authority:
+  git: >-
+    Take exclusive write ownership of the assigned branch on dispatch. Commit and push only there.
+    Open or update one non-draft PR to fork master, monitor it and leave it unmerged. No force pushes,
+    branch deletion, upstream activity, promotion, spec sync, archival or graduation.
+  scope: >-
+    Test-only driver, controlled fault fixtures, assertions and sanitized evidence under Tests/NativeBaseline/,
+    developer documentation, current task and handback. Keep previous receipts, reference and replay evidence
+    immutable. No production, shipped asset, build, installer or permanent workflow changes. No S3 work.
+  desktop: >-
+    Use disposable GitHub-hosted Windows x64 in the fork only. Normal inherited build, cache and upload
+    effects are authorized. Inspect triggers. Recover the pinned workflow from Git and adapt only a temporary
+    push workflow scoped to this exact branch and fork. Pin actions, use read-only contents, no persisted
+    credentials, finite timeouts, separate controller and pristine native checkouts. No secrets, uploads
+    or caching in temporary automation. Remove it by follow-up commit before PR publication.
+  safety: >-
+    Never test against a personal or shared session, real unrelated app, private runner or user data.
+    Use inert test-owned stand-ins for unrelated resources. Do not install, elevate, change settings outside
+    private staging, broadcast commands, invoke a global second launcher or clean by name, PID alone or
+    wildcard. Never signal, terminate or delete a resource of uncertain ownership. No deployment or release.
+
+readiness:
+  loop: https://github.com/arthurtspears/Agent-Skills/blob/main/agent-branch-integration/references/delegated-engineering-loop.md
+  recovery: https://github.com/arthurtspears/Agent-Skills/blob/main/agent-branch-integration/references/durable-handoff.md
+  loop_revision_at_issue: "58e68d1ff3c886996f9cdb1028a647ca76d3483c"
+  inspect: >-
+    Read Docs/Branching.md, Docs/Development.md, Docs/Architecture.md, Docs/Roadmap.md and the dependency
+    records. Read openspec/config.yaml, proposal, design, tasks and skin-workload-comparison delta.
+    Follow applicable v2 engineering, PowerShell and environment guidance. Verify Node >=20.19 and the
+    pinned OpenSpec 1.14.1 root, version, context, lists and apply instructions. Follow the integrity and
+    recovery bounds in Docs/Development.md.
+
+architect_check:
+  routing: >-
+    Library/Rainmeter.cpp uses FindWindow for command-line forwarding. The per-INI mutex cannot establish
+    a unique command recipient. Reuse desktop-probe.ps1 and the Capture-ScheduledUpdate.ps1 checks in
+    Assert-Process, Get-Pair and Verify-Target. Verify current identity at the point of use, including
+    cleanup. A message timeout cannot establish that a command was never executed. Avoid blind retries.
+  failure_reporting: >-
+    The current observer has bounded waits and a finally block. replay-scheduled.mjs waits synchronously
+    for the child and replay-evidence.mjs reduces cleanup messages to a boolean. Inspect preflight failures
+    outside the main try block as well. Keep the first failure phase and distinguish cleanup attempts,
+    confirmed outcomes and unknowns. A workflow timeout alone cannot produce the required failure report.
+  evidence: >-
+    Repair 01 made live and offline duplicate detection consistent. Reuse strict-json.mjs and the existing
+    comparison contract. A valid prefix or matching trace can coexist with a failed capture. Preserve a
+    localized behavioral discrepancy independently of lifecycle status. Keep execution outside the engine.
+
+acceptance:
+  ambiguous_routing: >-
+    Exercise initial ambiguity and a target becoming ambiguous after selection. Prove refusal before
+    unsafe launch or dispatch, including quit. Count actual attempts at the send boundary and verify
+    zero unsafe sends. Distinguish routing ambiguity from an independently proven owned cleanup handle.
+  timeout: >-
+    Trigger a deterministic deadline through a real driver wait after launch. Record budget, observed
+    elapsed time, failed phase and bounded return including cleanup. Stop further workload commands.
+    Exercise delivery uncertainty or an equivalent stalled response. Keep cleanup separately bounded.
+  incomplete_cleanup: >-
+    Inject a cleanup failure or loss of ownership. Show the driver leaves uncertain resources alone,
+    reports retained or unverified resources and preserves the initiating failure even if cleanup throws.
+    Prove a forced exit cannot qualify as ordinary success. Distinguish intentional runner-local scratch
+    from leaks. Verify remaining process, window and staging state where knowable.
+  preservation: >-
+    Use independently owned test sentinels outside the run's cleanup scope. Compare before and after
+    file content, settings, stand-in process or window identity and liveness, and observed command history.
+    Prove no unintended targeting or deletion. Retain existing profile protections. The outer test
+    harness may release its own fixtures after collecting evidence. Report final disposition separately.
+  exclusion: >-
+    Each failed run must return nonzero and a bounded machine-readable incomplete or invalid outcome.
+    Include phase, cause, cleanup actions, leftovers or unknowns and recovery. Demonstrate exclusion even
+    for an otherwise matching trace with failed cleanup. Reject missing evidence. Only the enclosing test
+    may pass on a verified expected failure. Do not implement a benchmark or alter valid replay semantics.
+  recovery: >-
+    Document safe rerun criteria and how to handle unknown ownership or an unresponsive process. Stop
+    and discard an ambiguous disposable environment. Demonstrate a clean positive replay after the fault
+    exercises with fresh preflight, proven isolation, original 81-record reference comparison, ordinary
+    exit and cleanup. Use a fresh disposable job if needed. Do not claim recovery from teardown alone.
+
+qualification:
+  strategy: >-
+    Start with focused failing assertions. Use deterministic injection at the actual driver's discovery,
+    transport, time or cleanup boundaries. Exercise the same decisions used by normal runs. A test that
+    merely creates a failure report cannot qualify the driver. Keep injection separate from normal
+    operation and unable to relax safety. Prefer controlled test doubles for unsafe or nondeterministic
+    effects. Identify which effects were simulated, which ran on Windows and what each proves.
+  windows: >-
+    Run the three fault scenarios and preservation checks on hosted Windows. Inspect outcomes and
+    independent observations, including failed attempts. For the clean control, repeat the task 2.2
+    repair procedure with the pinned original Release x64 build, dependencies, both native containers,
+    staged and loaded identities, actual settings and desktop checks, trace and visible results. Record
+    toolchain, run and job attempts, commits, trees and tested file hashes. Verify final exercised bytes.
+  publication: >-
+    Run all previous replay tests plus new controls. Check Node syntax and relevant PowerShell parsing,
+    strict YAML/JSON, diff scope, ASCII/LF, links and untracked files. Preserve frozen assets, historical
+    evidence, earlier orders and S3 planning. Document commands, results, limitations and recovery.
+    Keep private paths, IDs identifying people, raw output, screenshots and binaries out of Git and public
+    logs. Link the evidence from Docs/Roadmap.md and correct the stale 2.2 status. After qualification
+    propose checking only 2.3 for 5/8. Audit the full candidate and label Specialist self-review.
+    Verify push and PR jobs at the actual final checkouts, resolve findings and requalify changed inputs.
+  required_commands:
+    - node --test Tests/NativeBaseline/compare-replay.test.mjs Tests/NativeBaseline/replay-evidence.test.mjs
+    - git diff --check
+    - git diff --cached --check
+    - git diff --check origin/master...HEAD
+    - npm exec --yes --package=@fission-ai/openspec@1.14.1 -- openspec validate establish-native-performance-baseline --strict --no-interactive
+    - npm exec --yes --package=@fission-ai/openspec@1.14.1 -- openspec validate --all --strict --no-interactive
+
+recovery_and_return:
+  checkpoint: >-
+    Preserve this order. Update handback.yaml in place with progress, failures, evidence, cleanup,
+    blockers, last gate, next owner and resume action. Commit and push at material recovery boundaries,
+    before long operations when needed and before pausing. Recover existing runs before redispatch.
+  ready: >-
+    Report PASS, FAIL or NOT RUN with evidence or reason for every gate. Commit the completed handback.
+    Bind receipt, final head/tree, base, PR, actual synthetic checkout, runs and review in the PR body.
+    Return READY_FOR_ADMINISTRATOR_REVIEW with links only after required gates pass. Stop before promotion.
+  blocked: >-
+    Complete independent work and exhaust safe in-scope recovery. Return BLOCKED_TASK_2_3 with precise
+    condition, risk, owner action, cleanup status, last remote checkpoint and resume point. Leave
+    incomplete work unchecked and disclose any unpublished gap. Do not start Task 3.1.
