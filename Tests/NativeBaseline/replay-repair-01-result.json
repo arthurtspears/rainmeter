@@ -1,0 +1,1555 @@
+{
+  "schema": 1,
+  "description": "Repair 01 fresh native Task 2.2 replay; actual emitted sanitized stream, not a new reference. Original qualification remains immutable; controls are synthetic evidence mutations.",
+  "controllerCommit": "97ec8eb51d61e3f47ac769a557e1b5ec7a29d607",
+  "controllerTree": "97a0de1f3422fd659cc81f0ad88313a2b4581461",
+  "runId": 53275792479,
+  "jobId": 164986778491,
+  "attempt": 1,
+  "source": "https://github.com/arthurtspears/rainmeter/actions/runs/53275792479/job/164986778491",
+  "identity": {
+    "nativeCommit": "638f0309b20c44c1117e9646c9e60d75627cfcb4",
+    "nativeTree": "63dfd7ea0af39a13e6444c96f50c832eabe5e1bb",
+    "hashes": {
+      "reference.json": "4dda93b20813942935665d71c22eaef5241d9f2a3a7cffdc744bc1578c9e9e52",
+      "Fixture/Scheduled.ini": "c81477f6bed76c39ec7df93d70460586f7cfac19fa643596a9ff569906ec0325",
+      "inputs.json": "6c90ee2db5d386454816bc44a219212ca8a57bc2a5d0196bd123fc5785a74fa6"
+    },
+    "buildHashes": {
+      "exe": "17A7594C0D6E518DDC3B8788E59F86D8AEA48496A9E9A74A34B0612FC4C980F1",
+      "dll": "84BE577671446D721284FC41C30C250FD62D8045256DD56B03F87E05EFE02B5F",
+      "commonTests": "BFA76A9D5256DD009CC70C7920EA4204CE397D98D4AC6C1BD1680DE480B0DEA9"
+    },
+    "node": "v22.24.0"
+  },
+  "testedAssetSha256": {
+    "reference.json": "4DDA93B20813942935665D71C22EAEF5241D9F2A3A7CFFDC744BC1578C9E9E52",
+    "Fixture/Scheduled.ini": "C81477F6BED76C39EC7DF93D70460586F7CFAC19FA643596A9FF569906EC0325",
+    "inputs.json": "6C90EE2DB5D386454816BC44A219212CA8A57BC2A5D0196BD123FC5785A74FA6",
+    "Capture-ScheduledUpdate.ps1": "06DC74591C1F2CE169B4CF252AB804E846FC80A71E8A24E5A292ACB95BD17923",
+    "desktop-probe.ps1": "87ACD07BC3F2BB2D844EA56D4346BFD97A17E8CE31F04E32302EB22947EBF7E2",
+    "VisibleProbe.cs": "F59FE1EBEEAABD04644EBF932EEB9DCACC89C0795E5173EA53AEBCC74AC3ED7D",
+    "compare-replay.mjs": "0E5C92075241984139857FA8AF8EF331AA3AA60B7DD5A422C905A32EA62B1B99",
+    "compare-replay.test.mjs": "ADCB91B1A1809FB9F038F16F1BF4979976FBEC0627069EDCF67B4BEFD46D52AF",
+    "replay-evidence.mjs": "C9FB25D920ADDB89E75B8A29ADB37E4836941B7154ADBCCCD80CF90BD9A06359",
+    "replay-evidence.test.mjs": "B2F9F8381C1218CDD47B49749C59A209257559E5AD29C86B0897711BE9D6A1ED",
+    "replay-scheduled.mjs": "CA2C2F837F2CE5E18005DDF25785870D37357F9AF264576293773EA3BC025E41",
+    "strict-json.mjs": "2EA684BA553939D24C8F827036901EEA6F3DEE2EC83B71849085727D1AF8A03A",
+    "replay-result.json": "61FF2E5DFE367974E25F27A57D310F7DF6C8420D8605808AF2D9C20AC44FB09B"
+  },
+  "environment": {
+    "runner": "windows-2025-vs2026",
+    "image": "win25-vs2026",
+    "imageVersion": "20261213.340.1",
+    "os": "Microsoft Windows Server 2025 Datacenter",
+    "osVersion": "10.0.26100",
+    "architecture": "x64",
+    "powerShell": "7.6.11",
+    "visualStudio": "18.0",
+    "visualStudioEdition": "Enterprise",
+    "developerCommand": "18.13.0",
+    "msvc": "14.52.37025",
+    "toolset": "v145",
+    "sdk": "10.0.26100.0",
+    "cl": "19.52.37032.0",
+    "msbuild": "18.13.1.56102",
+    "dumpbin": "14.52.37032.0",
+    "vstest": "18.0.12403.143",
+    "buildVersion": "5.0.1.0",
+    "buildDate": "2027-01-02",
+    "renderingSetting": "HardwareAcceleration=0",
+    "sessionType": "console"
+  },
+  "nativeVerification": {
+    "dependencyScans": 5,
+    "combinedPassed": 200,
+    "commonPassed": 144,
+    "libraryPassed": 56,
+    "failed": 0,
+    "skipped": 0
+  },
+  "result": {
+    "status": "PASS",
+    "comparisonStatus": "PASS",
+    "capture": {
+      "status": "PASS",
+      "childExit": 0,
+      "completion": true,
+      "identitiesMatch": true,
+      "desktopChecks": true,
+      "profileChecks": 2,
+      "consoleChecks": 2,
+      "failurePhase": null,
+      "cleanupFailure": false,
+      "parseFailureAt": null,
+      "identities": {
+        "stagedExe": "17A7594C0D6E518DDC3B8788E59F86D8AEA48496A9E9A74A34B0612FC4C980F1",
+        "stagedDll": "84BE577671446D721284FC41C30C250FD62D8045256DD56B03F87E05EFE02B5F",
+        "loadedExe": "17A7594C0D6E518DDC3B8788E59F86D8AEA48496A9E9A74A34B0612FC4C980F1",
+        "loadedDll": "84BE577671446D721284FC41C30C250FD62D8045256DD56B03F87E05EFE02B5F",
+        "fixture": "C81477F6BED76C39EC7DF93D70460586F7CFAC19FA643596A9FF569906EC0325",
+        "inputs": "6C90EE2DB5D386454816BC44A219212CA8A57BC2A5D0196BD123FC5785A74FA6",
+        "language": "D3FA5D18BFA1D90E0663AA357EBBC498D2363B371916129CDEB2B42FFCC15A34"
+      }
+    },
+    "diagnostic": null,
+    "counts": {
+      "records": 81,
+      "callbacks": 61,
+      "visual": 14
+    },
+    "quiet": {
+      "durationMs": 4607,
+      "samples": 37
+    }
+  },
+  "offlineControls": {
+    "description": "Hosted Node test results and emitted synthetic control diagnostics; not live capture.",
+    "node": "v22.24.0",
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "diagnostics": [
+      {
+        "status": "DIVERGENCE",
+        "diagnostic": {
+          "code": "MISSING_EVENT",
+          "phase": "scheduled-initial",
+          "expectedPosition": 9,
+          "actualPosition": 9,
+          "tick": 2,
+          "boundary": null,
+          "field": "event",
+          "expected": "Bar.update",
+          "observed": null,
+          "nextObserved": "Skin.update"
+        }
+      },
+      {
+        "status": "DIVERGENCE",
+        "diagnostic": {
+          "code": "REORDERED_EVENT",
+          "phase": "scheduled-initial",
+          "expectedPosition": 17,
+          "actualPosition": 17,
+          "tick": 4,
+          "boundary": null,
+          "field": "event",
+          "expected": "Fast.update",
+          "observed": "Fast.change"
+        }
+      },
+      {
+        "status": "DIVERGENCE",
+        "diagnostic": {
+          "code": "FIELD_MISMATCH",
+          "phase": "scheduled-initial",
+          "expectedPosition": 11,
+          "actualPosition": 11,
+          "tick": 2,
+          "boundary": 10,
+          "field": "counterPixels",
+          "expected": 32,
+          "observed": 16
+        }
+      },
+      {
+        "status": "DIVERGENCE",
+        "diagnostic": {
+          "code": "EXTRA_EVENT",
+          "phase": "quiet",
+          "expectedPosition": 80,
+          "actualPosition": 80,
+          "tick": 14,
+          "boundary": null,
+          "field": "event",
+          "expected": null,
+          "observed": "Skin.update",
+          "removalBoundary": 79
+        }
+      },
+      {
+        "status": "DIVERGENCE",
+        "diagnostic": {
+          "code": "FIELD_MISMATCH",
+          "phase": "scheduled-initial",
+          "expectedPosition": 11,
+          "actualPosition": 11,
+          "tick": 2,
+          "boundary": 10,
+          "field": "barPixels",
+          "expected": 40,
+          "observed": 42
+        }
+      },
+      {
+        "status": "PASS",
+        "counts": {
+          "records": 81,
+          "callbacks": 61,
+          "visual": 14
+        },
+        "quiet": {
+          "durationMs": 4700,
+          "samples": 31
+        }
+      },
+      {
+        "status": "INVALID_EVIDENCE",
+        "diagnostic": {
+          "code": "INCOMPLETE_STREAM",
+          "phase": "quit",
+          "expectedPosition": 81,
+          "actualPosition": null,
+          "tick": null,
+          "boundary": null,
+          "field": "event",
+          "expected": "command.quit",
+          "observed": null
+        }
+      },
+      {
+        "status": "INVALID_EVIDENCE",
+        "diagnostic": {
+          "code": "MALFORMED_RECORD",
+          "phase": "scheduled-initial",
+          "expectedPosition": 11,
+          "actualPosition": 11,
+          "tick": 2,
+          "boundary": 10,
+          "field": "counterPixels",
+          "expected": 32,
+          "observed": null
+        }
+      },
+      {
+        "status": "DIVERGENCE",
+        "comparisonStatus": "DIVERGENCE",
+        "capture": {
+          "status": "FAIL",
+          "childExit": 1,
+          "completion": false,
+          "identitiesMatch": true,
+          "desktopChecks": true,
+          "profileChecks": 2,
+          "consoleChecks": 2,
+          "failurePhase": "activation and scheduled inputs",
+          "cleanupFailure": false,
+          "parseFailureAt": null,
+          "identities": {
+            "stagedExe": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "stagedDll": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "loadedExe": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "loadedDll": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "fixture": "C81477F6BED76C39EC7DF93D70460586F7CFAC19FA643596A9FF569906EC0325",
+            "inputs": "6C90EE2DB5D386454816BC44A219212CA8A57BC2A5D0196BD123FC5785A74FA6",
+            "language": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+          }
+        },
+        "diagnostic": {
+          "code": "FIELD_MISMATCH",
+          "phase": "scheduled-initial",
+          "expectedPosition": 11,
+          "actualPosition": 11,
+          "tick": 2,
+          "boundary": 10,
+          "field": "counterPixels",
+          "expected": 32,
+          "observed": 16
+        }
+      }
+    ],
+    "repairControls": [
+      {
+        "name": "literal-conflict",
+        "exit": 2,
+        "result": {
+          "status": "INVALID_EVIDENCE",
+          "diagnostic": {
+            "code": "DUPLICATE_JSON_PROPERTY",
+            "actualPosition": 7
+          }
+        }
+      },
+      {
+        "name": "escaped-conflict",
+        "exit": 2,
+        "result": {
+          "status": "INVALID_EVIDENCE",
+          "diagnostic": {
+            "code": "DUPLICATE_JSON_PROPERTY",
+            "actualPosition": 7
+          }
+        }
+      },
+      {
+        "name": "identical-late",
+        "exit": 2,
+        "result": {
+          "status": "INVALID_EVIDENCE",
+          "diagnostic": {
+            "code": "DUPLICATE_JSON_PROPERTY",
+            "actualPosition": 80
+          }
+        }
+      },
+      {
+        "name": "unique-escaped",
+        "exit": 0,
+        "result": {
+          "status": "PASS",
+          "counts": {
+            "records": 81,
+            "callbacks": 61,
+            "visual": 14
+          },
+          "quiet": {
+            "durationMs": 4617,
+            "samples": 38
+          }
+        }
+      },
+      {
+        "name": "unmasked-divergence",
+        "exit": 1,
+        "result": {
+          "status": "DIVERGENCE",
+          "diagnostic": {
+            "code": "FIELD_MISMATCH",
+            "phase": "startup",
+            "expectedPosition": 7,
+            "actualPosition": 7,
+            "tick": 1,
+            "boundary": 5,
+            "field": "barPixels",
+            "expected": 40,
+            "observed": 150
+          }
+        }
+      },
+      {
+        "name": "malformed-syntax",
+        "exit": 2,
+        "result": {
+          "status": "INVALID_EVIDENCE",
+          "diagnostic": {
+            "code": "INPUT_READ_OR_IDENTITY"
+          }
+        }
+      },
+      {
+        "name": "offline-earlier-divergence",
+        "exit": 2,
+        "result": {
+          "status": "INVALID_EVIDENCE",
+          "diagnostic": {
+            "code": "DUPLICATE_JSON_PROPERTY",
+            "actualPosition": 80
+          },
+          "earlierDivergence": {
+            "code": "FIELD_MISMATCH",
+            "phase": "startup",
+            "expectedPosition": 7,
+            "actualPosition": 7,
+            "tick": 1,
+            "boundary": 5,
+            "field": "barPixels",
+            "expected": 40,
+            "observed": 150
+          }
+        }
+      },
+      {
+        "name": "private-nested-duplicate",
+        "exit": 2,
+        "result": {
+          "status": "INVALID_EVIDENCE",
+          "diagnostic": {
+            "code": "DUPLICATE_JSON_PROPERTY",
+            "actualPosition": 2
+          }
+        }
+      },
+      {
+        "name": "live-escaped-conflict",
+        "exit": 2,
+        "result": {
+          "status": "INVALID_EVIDENCE",
+          "comparisonStatus": "INVALID_EVIDENCE",
+          "capture": {
+            "status": "FAIL",
+            "childExit": 0,
+            "completion": true,
+            "identitiesMatch": true,
+            "desktopChecks": true,
+            "profileChecks": 2,
+            "consoleChecks": 2,
+            "failurePhase": null,
+            "cleanupFailure": false,
+            "parseFailureAt": 7,
+            "identities": {
+              "stagedExe": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "stagedDll": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+              "loadedExe": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "loadedDll": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+              "fixture": "C81477F6BED76C39EC7DF93D70460586F7CFAC19FA643596A9FF569906EC0325",
+              "inputs": "6C90EE2DB5D386454816BC44A219212CA8A57BC2A5D0196BD123FC5785A74FA6",
+              "language": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+            }
+          },
+          "diagnostic": {
+            "code": "MALFORMED_MARKER",
+            "actualPosition": 7
+          }
+        }
+      },
+      {
+        "name": "live-earlier-divergence",
+        "exit": 1,
+        "result": {
+          "status": "DIVERGENCE",
+          "comparisonStatus": "DIVERGENCE",
+          "capture": {
+            "status": "FAIL",
+            "childExit": 0,
+            "completion": true,
+            "identitiesMatch": true,
+            "desktopChecks": true,
+            "profileChecks": 2,
+            "consoleChecks": 2,
+            "failurePhase": null,
+            "cleanupFailure": false,
+            "parseFailureAt": 80,
+            "identities": {
+              "stagedExe": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "stagedDll": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+              "loadedExe": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "loadedDll": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+              "fixture": "C81477F6BED76C39EC7DF93D70460586F7CFAC19FA643596A9FF569906EC0325",
+              "inputs": "6C90EE2DB5D386454816BC44A219212CA8A57BC2A5D0196BD123FC5785A74FA6",
+              "language": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+            }
+          },
+          "diagnostic": {
+            "code": "FIELD_MISMATCH",
+            "phase": "startup",
+            "expectedPosition": 7,
+            "actualPosition": 7,
+            "tick": 1,
+            "boundary": 5,
+            "field": "barPixels",
+            "expected": 40,
+            "observed": 150
+          }
+        }
+      }
+    ]
+  },
+  "records": [
+    {
+      "kind": "command",
+      "command": "activate",
+      "seq": 1,
+      "phase": "startup"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 1,
+      "step": 0,
+      "fast": 25,
+      "slow": 0,
+      "actions": 0,
+      "seq": 2,
+      "phase": "startup"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "update",
+      "tick": 1,
+      "step": 0,
+      "fast": 25,
+      "slow": 25,
+      "actions": 0,
+      "seq": 3,
+      "phase": "startup"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 1,
+      "step": 0,
+      "fast": 25,
+      "slow": 25,
+      "actions": 1,
+      "seq": 4,
+      "phase": "startup"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 1,
+      "step": 0,
+      "fast": 25,
+      "slow": 25,
+      "actions": 1,
+      "seq": 5,
+      "phase": "startup"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "refresh",
+      "tick": 1,
+      "step": 1,
+      "fast": 25,
+      "slow": 25,
+      "actions": 1,
+      "seq": 6,
+      "phase": "startup"
+    },
+    {
+      "kind": "visual",
+      "boundary": 5,
+      "tick": 1,
+      "step": 0,
+      "barPixels": 40,
+      "counterPixels": 16,
+      "visibleActions": 1,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 7,
+      "phase": "startup"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 2,
+      "step": 1,
+      "fast": 25,
+      "slow": 25,
+      "actions": 1,
+      "seq": 8,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 2,
+      "step": 1,
+      "fast": 25,
+      "slow": 25,
+      "actions": 2,
+      "seq": 9,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 2,
+      "step": 1,
+      "fast": 25,
+      "slow": 25,
+      "actions": 2,
+      "seq": 10,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "visual",
+      "boundary": 10,
+      "tick": 2,
+      "step": 1,
+      "barPixels": 40,
+      "counterPixels": 32,
+      "visibleActions": 2,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 11,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 3,
+      "step": 2,
+      "fast": 25,
+      "slow": 25,
+      "actions": 2,
+      "seq": 12,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "update",
+      "tick": 3,
+      "step": 2,
+      "fast": 25,
+      "slow": 25,
+      "actions": 2,
+      "seq": 13,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 3,
+      "step": 2,
+      "fast": 25,
+      "slow": 25,
+      "actions": 3,
+      "seq": 14,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 3,
+      "step": 2,
+      "fast": 25,
+      "slow": 25,
+      "actions": 3,
+      "seq": 15,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "visual",
+      "boundary": 15,
+      "tick": 3,
+      "step": 2,
+      "barPixels": 40,
+      "counterPixels": 48,
+      "visibleActions": 3,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 16,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 4,
+      "step": 3,
+      "fast": 75,
+      "slow": 25,
+      "actions": 3,
+      "seq": 17,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "change",
+      "tick": 4,
+      "step": 3,
+      "fast": 75,
+      "slow": 25,
+      "actions": 3,
+      "seq": 18,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 4,
+      "step": 3,
+      "fast": 75,
+      "slow": 25,
+      "actions": 4,
+      "seq": 19,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 4,
+      "step": 3,
+      "fast": 75,
+      "slow": 25,
+      "actions": 4,
+      "seq": 20,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "visual",
+      "boundary": 20,
+      "tick": 4,
+      "step": 3,
+      "barPixels": 120,
+      "counterPixels": 64,
+      "visibleActions": 4,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 21,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 5,
+      "step": 4,
+      "fast": 75,
+      "slow": 25,
+      "actions": 4,
+      "seq": 22,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "update",
+      "tick": 5,
+      "step": 4,
+      "fast": 75,
+      "slow": 75,
+      "actions": 4,
+      "seq": 23,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "change",
+      "tick": 5,
+      "step": 4,
+      "fast": 75,
+      "slow": 75,
+      "actions": 4,
+      "seq": 24,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 5,
+      "step": 4,
+      "fast": 75,
+      "slow": 75,
+      "actions": 5,
+      "seq": 25,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 5,
+      "step": 4,
+      "fast": 75,
+      "slow": 75,
+      "actions": 5,
+      "seq": 26,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "visual",
+      "boundary": 26,
+      "tick": 5,
+      "step": 4,
+      "barPixels": 120,
+      "counterPixels": 80,
+      "visibleActions": 5,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 27,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 6,
+      "step": 5,
+      "fast": 25,
+      "slow": 75,
+      "actions": 5,
+      "seq": 28,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "change",
+      "tick": 6,
+      "step": 5,
+      "fast": 25,
+      "slow": 75,
+      "actions": 5,
+      "seq": 29,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 6,
+      "step": 5,
+      "fast": 25,
+      "slow": 75,
+      "actions": 6,
+      "seq": 30,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 6,
+      "step": 5,
+      "fast": 25,
+      "slow": 75,
+      "actions": 6,
+      "seq": 31,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "visual",
+      "boundary": 31,
+      "tick": 6,
+      "step": 5,
+      "barPixels": 40,
+      "counterPixels": 96,
+      "visibleActions": 6,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 32,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 7,
+      "step": 6,
+      "fast": 25,
+      "slow": 75,
+      "actions": 6,
+      "seq": 33,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "update",
+      "tick": 7,
+      "step": 6,
+      "fast": 25,
+      "slow": 25,
+      "actions": 6,
+      "seq": 34,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "change",
+      "tick": 7,
+      "step": 6,
+      "fast": 25,
+      "slow": 25,
+      "actions": 6,
+      "seq": 35,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 7,
+      "step": 6,
+      "fast": 25,
+      "slow": 25,
+      "actions": 7,
+      "seq": 36,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 7,
+      "step": 6,
+      "fast": 25,
+      "slow": 25,
+      "actions": 7,
+      "seq": 37,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "visual",
+      "boundary": 37,
+      "tick": 7,
+      "step": 6,
+      "barPixels": 40,
+      "counterPixels": 112,
+      "visibleActions": 7,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 38,
+      "phase": "scheduled-initial"
+    },
+    {
+      "kind": "command",
+      "command": "refresh",
+      "seq": 39,
+      "phase": "refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 8,
+      "step": 0,
+      "fast": 25,
+      "slow": 0,
+      "actions": 0,
+      "seq": 40,
+      "phase": "refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "update",
+      "tick": 8,
+      "step": 0,
+      "fast": 25,
+      "slow": 25,
+      "actions": 0,
+      "seq": 41,
+      "phase": "refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 8,
+      "step": 0,
+      "fast": 25,
+      "slow": 25,
+      "actions": 1,
+      "seq": 42,
+      "phase": "refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 8,
+      "step": 0,
+      "fast": 25,
+      "slow": 25,
+      "actions": 1,
+      "seq": 43,
+      "phase": "refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "refresh",
+      "tick": 8,
+      "step": 1,
+      "fast": 25,
+      "slow": 25,
+      "actions": 1,
+      "seq": 44,
+      "phase": "refresh"
+    },
+    {
+      "kind": "visual",
+      "boundary": 43,
+      "tick": 8,
+      "step": 0,
+      "barPixels": 40,
+      "counterPixels": 16,
+      "visibleActions": 1,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 45,
+      "phase": "refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 9,
+      "step": 1,
+      "fast": 25,
+      "slow": 25,
+      "actions": 1,
+      "seq": 46,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 9,
+      "step": 1,
+      "fast": 25,
+      "slow": 25,
+      "actions": 2,
+      "seq": 47,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 9,
+      "step": 1,
+      "fast": 25,
+      "slow": 25,
+      "actions": 2,
+      "seq": 48,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "visual",
+      "boundary": 48,
+      "tick": 9,
+      "step": 1,
+      "barPixels": 40,
+      "counterPixels": 32,
+      "visibleActions": 2,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 49,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 10,
+      "step": 2,
+      "fast": 25,
+      "slow": 25,
+      "actions": 2,
+      "seq": 50,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "update",
+      "tick": 10,
+      "step": 2,
+      "fast": 25,
+      "slow": 25,
+      "actions": 2,
+      "seq": 51,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 10,
+      "step": 2,
+      "fast": 25,
+      "slow": 25,
+      "actions": 3,
+      "seq": 52,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 10,
+      "step": 2,
+      "fast": 25,
+      "slow": 25,
+      "actions": 3,
+      "seq": 53,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "visual",
+      "boundary": 53,
+      "tick": 10,
+      "step": 2,
+      "barPixels": 40,
+      "counterPixels": 48,
+      "visibleActions": 3,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 54,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 11,
+      "step": 3,
+      "fast": 75,
+      "slow": 25,
+      "actions": 3,
+      "seq": 55,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "change",
+      "tick": 11,
+      "step": 3,
+      "fast": 75,
+      "slow": 25,
+      "actions": 3,
+      "seq": 56,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 11,
+      "step": 3,
+      "fast": 75,
+      "slow": 25,
+      "actions": 4,
+      "seq": 57,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 11,
+      "step": 3,
+      "fast": 75,
+      "slow": 25,
+      "actions": 4,
+      "seq": 58,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "visual",
+      "boundary": 58,
+      "tick": 11,
+      "step": 3,
+      "barPixels": 120,
+      "counterPixels": 64,
+      "visibleActions": 4,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 59,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 12,
+      "step": 4,
+      "fast": 75,
+      "slow": 25,
+      "actions": 4,
+      "seq": 60,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "update",
+      "tick": 12,
+      "step": 4,
+      "fast": 75,
+      "slow": 75,
+      "actions": 4,
+      "seq": 61,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "change",
+      "tick": 12,
+      "step": 4,
+      "fast": 75,
+      "slow": 75,
+      "actions": 4,
+      "seq": 62,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 12,
+      "step": 4,
+      "fast": 75,
+      "slow": 75,
+      "actions": 5,
+      "seq": 63,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 12,
+      "step": 4,
+      "fast": 75,
+      "slow": 75,
+      "actions": 5,
+      "seq": 64,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "visual",
+      "boundary": 64,
+      "tick": 12,
+      "step": 4,
+      "barPixels": 120,
+      "counterPixels": 80,
+      "visibleActions": 5,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 65,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 13,
+      "step": 5,
+      "fast": 25,
+      "slow": 75,
+      "actions": 5,
+      "seq": 66,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "change",
+      "tick": 13,
+      "step": 5,
+      "fast": 25,
+      "slow": 75,
+      "actions": 5,
+      "seq": 67,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 13,
+      "step": 5,
+      "fast": 25,
+      "slow": 75,
+      "actions": 6,
+      "seq": 68,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 13,
+      "step": 5,
+      "fast": 25,
+      "slow": 75,
+      "actions": 6,
+      "seq": 69,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "visual",
+      "boundary": 69,
+      "tick": 13,
+      "step": 5,
+      "barPixels": 40,
+      "counterPixels": 96,
+      "visibleActions": 6,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 70,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Fast",
+      "action": "update",
+      "tick": 14,
+      "step": 6,
+      "fast": 25,
+      "slow": 75,
+      "actions": 6,
+      "seq": 71,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "update",
+      "tick": 14,
+      "step": 6,
+      "fast": 25,
+      "slow": 25,
+      "actions": 6,
+      "seq": 72,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Slow",
+      "action": "change",
+      "tick": 14,
+      "step": 6,
+      "fast": 25,
+      "slow": 25,
+      "actions": 6,
+      "seq": 73,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Bar",
+      "action": "update",
+      "tick": 14,
+      "step": 6,
+      "fast": 25,
+      "slow": 25,
+      "actions": 7,
+      "seq": 74,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "update",
+      "tick": 14,
+      "step": 6,
+      "fast": 25,
+      "slow": 25,
+      "actions": 7,
+      "seq": 75,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "visual",
+      "boundary": 75,
+      "tick": 14,
+      "step": 6,
+      "barPixels": 40,
+      "counterPixels": 112,
+      "visibleActions": 7,
+      "x": 64,
+      "y": 64,
+      "width": 224,
+      "height": 84,
+      "dpi": 96,
+      "displayWidth": 1024,
+      "displayHeight": 768,
+      "settledSamples": 2,
+      "seq": 76,
+      "phase": "scheduled-refresh"
+    },
+    {
+      "kind": "command",
+      "command": "unload",
+      "seq": 77,
+      "phase": "unload"
+    },
+    {
+      "kind": "callback",
+      "section": "Skin",
+      "action": "close",
+      "tick": 14,
+      "step": 7,
+      "fast": 25,
+      "slow": 25,
+      "actions": 7,
+      "seq": 78,
+      "phase": "unload"
+    },
+    {
+      "kind": "removal",
+      "closeBoundary": 78,
+      "windowDestroyed": true,
+      "trayNull": true,
+      "processAlive": true,
+      "seq": 79,
+      "phase": "unload"
+    },
+    {
+      "kind": "quiet",
+      "durationMs": 4607,
+      "samples": 37,
+      "callbacks": 0,
+      "processAlive": true,
+      "seq": 80,
+      "phase": "quiet"
+    },
+    {
+      "kind": "command",
+      "command": "quit",
+      "seq": 81,
+      "phase": "quit"
+    }
+  ],
+  "localRed": {
+    "node": "v24.24.0",
+    "tests": 16,
+    "passed": 13,
+    "failed": 3,
+    "exit": 1,
+    "description": "Actual focused RED against reviewed comparator; these three expected failures erroneously passed at the CLI.",
+    "falsePasses": [
+      {
+        "name": "literal-conflict",
+        "exit": 0,
+        "result": {
+          "status": "PASS",
+          "counts": {
+            "records": 81,
+            "callbacks": 61,
+            "visual": 14
+          },
+          "quiet": {
+            "durationMs": 4617,
+            "samples": 38
+          }
+        }
+      },
+      {
+        "name": "escaped-conflict",
+        "exit": 0,
+        "result": {
+          "status": "PASS",
+          "counts": {
+            "records": 81,
+            "callbacks": 61,
+            "visual": 14
+          },
+          "quiet": {
+            "durationMs": 4617,
+            "samples": 38
+          }
+        }
+      },
+      {
+        "name": "identical-late",
+        "exit": 0,
+        "result": {
+          "status": "PASS",
+          "counts": {
+            "records": 81,
+            "callbacks": 61,
+            "visual": 14
+          },
+          "quiet": {
+            "durationMs": 4617,
+            "samples": 38
+          }
+        }
+      }
+    ]
+  },
+  "localGreen": {
+    "node": "v24.24.0",
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "exit": 0
+  }
+}

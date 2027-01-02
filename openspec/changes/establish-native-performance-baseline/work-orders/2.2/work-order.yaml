@@ -1,0 +1,194 @@
+id: rainmeasure-s2-2-2
+title: Automate scheduled update replay and localize behavioral differences
+project: RainMeasure
+phase: S2
+repository: arthurtspears/rainmeter
+branch: work/native-baseline-2-2/specialist
+target: master
+change: establish-native-performance-baseline
+task: "2.2"
+task_record: openspec/changes/establish-native-performance-baseline/tasks.md
+handback: openspec/changes/establish-native-performance-baseline/work-orders/2.2/handback.yaml
+objective: >-
+  Automate one fresh replay of the original native workload against the approved Task 2.1 trace.
+  Prove the comparator detects and localizes a deleted action, reordered actions, a wrong visible
+  counter and an unexpected callback after unload. Deliver reusable tests and a reproducible procedure.
+
+handoff:
+  from: Administrator
+  to: Specialist
+  status_at_issue: READY_FOR_SPECIALIST
+  execution: >-
+    Execute immediately on dispatch. Alternate Orchestrator and Worker responsibilities yourself.
+    Investigate, plan, implement, test, qualify, repair, self-review and publish within this order.
+    Do not delegate or stop at acknowledgment, planning, offline tests, a queued run or green native CI.
+  first_action: >-
+    Read AGENTS.md and the current handback. Verify live refs, open PRs, branch ownership, relevant jobs
+    and OpenSpec state. Locate the dispatch commit in Git and confirm ancestry. Report the first verified
+    finding and continue. Recover any later progress before repeating work.
+  independent_review_and_graduation: Administrator
+  promotion_approval: Repository owner
+  base:
+    commit: "a353f4802679cdf16b724cad877fa6101b47225f"
+    tree: "fd3cc813b99926a518dc3aa203f6440e704081ce"
+    pr: https://github.com/arthurtspears/rainmeter/pull/4
+    run: https://github.com/arthurtspears/rainmeter/actions/runs/53224941378
+    verification: >-
+      PR 4 merged after Administrator review and owner approval. Reviewed tree preserved. Master passed
+      200/200 native tests and strict OpenSpec validation. Tasks 1.1, 1.2 and 2.1 promoted, 3/8 complete.
+    drift: >-
+      Reconcile compatible master advances on the owned branch and refresh affected checks.
+      Preserve other work. Hold dependent actions on conflicting ownership or changed frozen inputs.
+  dependencies:
+    build: Docs/NativeBaseline.md
+    desktop: Docs/DisposableDesktop.md
+    characterization: Docs/ScheduledUpdateBaseline.md
+    previous_receipt: openspec/changes/establish-native-performance-baseline/work-orders/2.1/handback.yaml
+    controller_commit: "eb8d37b0513197dd79d2dcd2609c416e66350bfc"
+    controller_tree: "d4e8e973f5ee3cabd8f957cf49060ca23d7adb44"
+    workflow_at_controller: .github/workflows/native-baseline-2-1.yml
+    reference_run: https://github.com/arthurtspears/rainmeter/actions/runs/53214964853/job/164792183317
+  native_source:
+    commit: "638f0309b20c44c1117e9646c9e60d75627cfcb4"
+    tree: "63dfd7ea0af39a13e6444c96f50c832eabe5e1bb"
+  frozen_sha256:
+    Tests/NativeBaseline/reference.json: "4dda93b20813942935665d71c22eaef5241d9f2a3a7cffdc744bc1578c9e9e52"
+    Tests/NativeBaseline/Fixture/Scheduled.ini: "c81477f6bed76c39ec7df93d70460586f7cfac19fa643596a9ff569906ec0325"
+    Tests/NativeBaseline/inputs.json: "6c90ee2db5d386454816bc44a219212ca8a57bc2a5d0196bd123fc5785a74fa6"
+
+authority:
+  git: >-
+    Own writes exclusively on the assigned branch in an isolated checkout. Commit and push there only.
+    Open or update one non-draft PR to fork master after qualification. Monitor and leave it unmerged.
+    No upstream changes, force pushes, deletion of branches, promotion, spec sync, archive or graduation.
+  allowed: >-
+    Test-only replay, comparison, tests and bounded sanitized evidence under Tests/NativeBaseline/,
+    relevant developer docs and this change's task and handback records. Reuse the existing observer.
+    A narrow test helper adaptation is permitted when needed. Preserve the 2.1 reproduction path,
+    protected scope and isolation checks. Never regenerate, edit or learn expectations from a replay.
+  ci: >-
+    Inspect triggers before publication. Normal inherited build, cache and upload effects are authorized.
+    For qualification use a standard GitHub-hosted disposable Windows x64 interactive desktop in this fork.
+    Recover and inspect the prior workflow at the pinned controller. Adapt a temporary push workflow only
+    for this exact branch and repository, with immutable actions, finite timeout, contents read permission,
+    no stored credentials, secrets, cache or uploads in that workflow. Separate controller and pristine
+    native checkouts. Minimize pushes and remove temporary automation by follow-up commit before the PR.
+    Keep the tested revision and run links. No permanent CI changes.
+  excluded: >-
+    No production changes, shipped skins, installer, build script or existing workflow edits. No personal
+    desktop, shared or private runner, WorkerCI, elevation, account, settings or policy changes, signing,
+    releases or deployment. No lifecycle fault campaign (2.3), performance sampling (3.x), optimization,
+    new runtime dependencies, third-party skins or general benchmark framework.
+
+readiness:
+  loop: https://github.com/arthurtspears/Agent-Skills/blob/main/agent-branch-integration/references/delegated-engineering-loop.md
+  recovery: https://github.com/arthurtspears/Agent-Skills/blob/main/agent-branch-integration/references/durable-handoff.md
+  loop_revision_at_issue: "58e68d1ff3c886996f9cdb1028a647ca76d3483c"
+  inspect: >-
+    Read scoped instructions, Docs/Branching.md, Docs/Development.md, Docs/Architecture.md, Docs/Roadmap.md,
+    dependencies above, openspec/config.yaml, active proposal, design, tasks and skin-workload-comparison
+    delta. Inspect predecessor code, engineering history, applicable v2 loop, environment, recovery and
+    PowerShell guidance. Verify the repository and planning roots and actual tools before edits.
+  cli: npm exec --yes --package=@fission-ai/openspec@1.14.1 -- openspec
+  planning: >-
+    Use Node >=20.19.0 and the pinned CLI from the root. Follow Docs/Development.md integrity and retry
+    limits. Check --version, context --json, list --json, list --specs and instructions apply --change
+    establish-native-performance-baseline --json. Do not initialize another root.
+
+architect_check:
+  behavior: >-
+    Docs/Architecture.md, Library/Skin.cpp, Measure.cpp and MeterBar.cpp explain why a successful
+    update can trigger an action on unchanged fill. In the promoted trace, green stays at 40 pixels
+    while yellow advances from 16 to 48. Preserve ordered callbacks and independently observed pixels.
+    History c74c1a5 shows bounds can change before drawing. Geometry alone cannot prove visible state.
+  refresh_and_unload: >-
+    At ticks 1 and 8 Fast observes Slow=0 before Slow updates. Authored values reset on refresh while
+    native ticks continue. Preserve the intermediate states. Close at 78 is legitimate after the unload
+    command at 77. Completed removal at 79 is the boundary for post-unload silence.
+  reuse: >-
+    Keep comparison deterministic and runnable offline on supplied records. Separate desktop orchestration,
+    evidence validation and ordered comparison. Reuse Capture-ScheduledUpdate.ps1, desktop-probe.ps1
+    and VisibleProbe.cs. The observer can emit a discrepant record before failing. Retain any localized
+    difference while propagating failure. A partial stream or a successful quit command alone cannot pass.
+
+acceptance:
+  fresh_replay: >-
+    Verify pinned sources and input hashes. Build pristine Release x64 with tests in isolation using
+    the 2.1 qualification procedure. Repeat native dependency, test, desktop and protected profile gates.
+    Verify staged and loaded binaries, settings, exclusive ownership and actual fixture. Run a new live
+    activation, scheduled steps, refresh, repeat, unload, quiet observation and targeted ordinary exit.
+    Require successful capture, semantic settings check and cleanup. Compare the actual emitted stream
+    automatically with the frozen reference. A reference self-comparison alone cannot qualify the replay.
+  ordered_trace: >-
+    Compare the complete sequence including phase, commands, callback section, action, tick, step,
+    effective values, action count, visual boundaries, removal and quiet evidence. Preserve duplicates
+    and intermediate values. Check order and sequence integrity without sorting, dropping or realigning
+    the observations to hide differences. Reject missing, malformed, truncated and extra evidence.
+    A matching run accounts for 81 records including 61 callbacks and 14 visual checkpoints.
+  visual_and_timing: >-
+    Verify the same workload, rendering settings and qualified display conditions. Compare settled bar
+    pixels under the documented one-pixel tolerance and independently decoded counter units and widths
+    exactly. Check the correlation to each Skin update and the removal evidence. Require the process alive
+    and zero callbacks throughout the observed quiet interval of at least 4500 ms with actual samples.
+    Retain elapsed duration and polling count as observations. Do not require exactly 4616 ms or 37 polls.
+    Record run-specific identities and fresh hashes separately from behavioral equality.
+  diagnostics: >-
+    Give an unambiguous machine-checkable result and failing exit for a mismatch or invalid/incomplete run.
+    Distinguish an observed divergence from a harness or evidence failure. Localize the first divergence
+    by phase, expected and actual position, logical tick or boundary as applicable, event or field, and
+    expected versus observed values including absence. Avoid a cascade of shifted-index errors.
+  controls: >-
+    Run the same comparator against independent in-memory or temporary copies. Assert each expected
+    failure and its location, plus a passing control with valid timing variation. Preserve valid sequence
+    numbering and boundary references in the mutations so simple numbering errors cannot satisfy the tests.
+    Exercise a wrong bar with a correct counter and reject incomplete evidence as focused guard checks.
+  reproduction: >-
+    Provide exact commands for offline controls and fresh desktop replay, supported environment, observed
+    results, diagnostic examples, comparison rules, limitations, immutable source and run links, and
+    sanitized evidence sufficient for independent review. Keep raw captures, paths, logs and binaries out
+    of Git and public output. Do not infer any timing improvement.
+
+required_mutations:
+  missing: Delete Bar.update at reference position 9 on tick 2 with the fill unchanged. Identify the lost action.
+  reordered: Swap Fast.update and Fast.change at positions 17 and 18 on tick 4. Identify the first reversed action.
+  visible_counter: At checkpoint 11 retain the 40-pixel bar and correct callbacks but change 32 pixels and 2 actions to 16 pixels and 1 action.
+  late_callback: Insert a callback after confirmed removal at 79 and before quiet completion. Identify the extra event even if the quiet summary still claims zero.
+
+qualification:
+  iteration: >-
+    Start with focused failing behavioral tests, record the actual failure, implement and rerun to green.
+    If RED was unobserved, explain why. Diagnose environment, harness and native issues separately.
+    Repair in scope and requalify changed inputs. Preserve unexplained native differences for review.
+    Audit responsibilities, duplication, test seams, callers and the complete diff. Label Specialist
+    self-review honestly. Independent review belongs to the Administrator.
+  planning: >-
+    Preserve prior receipts, task links and issued order. Update Docs/Roadmap.md to reflect promoted 2.1
+    and link the new procedure and evidence. Propose checking only 2.2 once qualified (4/8). Leave later
+    work open. Check path scope, ASCII/LF, YAML, JSON, links, hashes, task counts, absence of generated
+    outputs and temporary workflows. Inspect staged and unstaged changes and check all command exits.
+  required_commands:
+    - git diff --check
+    - git diff --cached --check
+    - git diff --check origin/master...HEAD
+    - npm exec --yes --package=@fission-ai/openspec@1.14.1 -- openspec validate establish-native-performance-baseline --strict --no-interactive
+    - npm exec --yes --package=@fission-ai/openspec@1.14.1 -- openspec validate --all --strict --no-interactive
+  publication: >-
+    Follow qualification, final push and PR checks to completion. Verify actual checkouts, synthetic merge
+    and tested asset identity against final candidate. Review feedback and repair findings. Record attempts
+    and failures. An unavailable optional automated review is not a pass.
+
+recovery_and_return:
+  checkpoint: >-
+    Update handback.yaml in place with material progress, evidence by gate, last verified state, any failed
+    attempts, cleanup, next owner and resume action. Commit and push on this branch at recovery boundaries,
+    before a long operation when needed and before a pause or return. Reconcile live Git, planning, PR and CI
+    before retrying. Recover existing runs first. Never overwrite newer work or repeat completed delivery.
+  ready: >-
+    Record PASS, FAIL or NOT RUN with evidence or reason for every gate. Commit the completed handback.
+    Bind its commit, final head/tree, base, PR, actual checkout, job attempts, outcomes and limitations in the
+    PR body to avoid a self-referential commit. Return READY_FOR_ADMINISTRATOR_REVIEW with exact identities
+    and links only after the required gates pass and the non-draft PR is ready. Stop before promotion.
+  blocked: >-
+    Exhaust safe in-scope recovery and finish independent work. Return BLOCKED_TASK_2_2 with the precise
+    missing condition, evidence, risk, owner action and resume point. Keep incomplete work unchecked.
+    Preserve the last verified remote checkpoint and disclose any unpublished gap. Do not start 2.3.
